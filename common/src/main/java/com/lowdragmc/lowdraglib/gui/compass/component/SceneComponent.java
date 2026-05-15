@@ -19,7 +19,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -107,7 +107,7 @@ public class SceneComponent extends AbstractComponent {
                     }
                     String hover = hoverInfos.get(pageNum.get()).getOrDefault(hoverPosFace.pos, "");
                     if (!hover.isEmpty()) {
-                        list.add(Component.literal(hover));
+                        list.add(new TextComponent(hover));
                     }
                 })
                 .setHoverTips(true)

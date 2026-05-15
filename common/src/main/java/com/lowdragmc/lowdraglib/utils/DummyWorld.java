@@ -74,7 +74,7 @@ public class DummyWorld extends Level {
 
     public DummyWorld(Level level) {
         super((WritableLevelData) level.getLevelData(), level.dimension(), level.dimensionTypeRegistration(), level::getProfiler,
-                true, false, 0, 0);
+                true, false, 0);
         this.level = new WeakReference<>(level);
         this.lighter = new LevelLightEngine(chunkProvider, true, false);
         this.biomeManager = new BiomeManager(this, 0);
@@ -311,11 +311,6 @@ public class DummyWorld extends Level {
     }
 
     @Override
-    public void gameEvent(GameEvent event, Vec3 position, GameEvent.Context context) {
-
-    }
-
-    @Override
     public void gameEvent(@Nullable Entity pEntity, GameEvent pEvent, BlockPos pPos) {
 
     }
@@ -328,16 +323,6 @@ public class DummyWorld extends Level {
     @Override
     public FluidState getFluidState(BlockPos pPos) {
         return Fluids.EMPTY.defaultFluidState();
-    }
-
-    @Override
-    public void playSeededSound(@Nullable Player player, double x, double y, double z, SoundEvent soundEvent, SoundSource soundSource, float volume, float pitch, long seed) {
-
-    }
-
-    @Override
-    public void playSeededSound(@Nullable Player player, Entity entity, SoundEvent soundEvent, SoundSource soundSource, float volume, float pitch, long seed) {
-
     }
 
     @Override

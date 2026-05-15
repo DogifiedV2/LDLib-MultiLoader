@@ -2,6 +2,7 @@ package com.lowdragmc.lowdraglib.gui.editor;
 
 import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 /**
  * @author KilaBash
@@ -40,6 +41,6 @@ public interface ILDLRegister {
     }
 
     default Component getChatComponent() {
-        return Component.translatable(getTranslateKey());
+        return new TranslatableComponent(getTranslateKey());
     }
 }

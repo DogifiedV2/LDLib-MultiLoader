@@ -2,14 +2,12 @@ package com.lowdragmc.lowdraglib.client.model.forge;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
 import com.lowdragmc.lowdraglib.client.model.custommodel.CustomBakedModel;
 import com.lowdragmc.lowdraglib.client.renderer.IBlockRendererProvider;
 import com.lowdragmc.lowdraglib.client.renderer.IRenderer;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
@@ -19,14 +17,15 @@ import net.minecraft.client.resources.model.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.IModelConfiguration;
+import net.minecraftforge.client.model.IModelLoader;
+import net.minecraftforge.client.model.data.IModelData;
+import net.minecraftforge.client.model.data.ModelDataMap;
 import net.minecraftforge.client.model.data.ModelProperty;
-import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
-import net.minecraftforge.client.model.geometry.IGeometryLoader;
-import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraftforge.client.model.geometry.IModelGeometry;
 import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
@@ -41,25 +40,25 @@ import java.util.function.Function;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class LDLRendererModel implements IUnbakedGeometry<LDLRendererModel> {
+public class LDLRendererModel implements IModelGeometry<LDLRendererModel> {
     public static final LDLRendererModel INSTANCE = new LDLRendererModel();
 
     private LDLRendererModel() {}
 
     @Override
-    public BakedModel bake(IGeometryBakingContext iGeometryBakingContext, ModelBakery arg, Function<Material, TextureAtlasSprite> function, ModelState arg2, ItemOverrides arg3, ResourceLocation arg4) {
+    public BakedModel bake(IModelConfiguration owner, ModelBakery bakery, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, ItemOverrides overrides, ResourceLocation modelLocation) {
         return new RendererBakedModel();
     }
 
     @Override
-    public Collection<Material> getMaterials(IGeometryBakingContext iGeometryBakingContext, Function<ResourceLocation, UnbakedModel> function, Set<Pair<String, String>> set) {
+    public Collection<Material> getTextures(IModelConfiguration owner, Function<ResourceLocation, UnbakedModel> modelGetter, Set<Pair<String, String>> missingTextureErrors) {
         return Collections.emptyList();
     }
 
     public static final class RendererBakedModel implements BakedModel {
 
         @Override
-        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, RandomSource random) {
+        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, Random random) {
             return Collections.emptyList();
         }
 
@@ -97,25 +96,22 @@ public class LDLRendererModel implements IUnbakedGeometry<LDLRendererModel> {
         public static final ModelProperty<IRenderer> IRENDERER = new ModelProperty<>();
         public static final ModelProperty<BlockAndTintGetter> WORLD = new ModelProperty<>();
         public static final ModelProperty<BlockPos> POS = new ModelProperty<>();
-        public static final ModelProperty<ModelData> MODEL_DATA = new ModelProperty<>();
+        public static final ModelProperty<IModelData> MODEL_DATA = new ModelProperty<>();
 
-        public static final ThreadLocal<ModelData> CURRENT_MODEL_DATA = new ThreadLocal<>();
-        public static final ThreadLocal<RenderType> CURRENT_RENDER_TYPE = new ThreadLocal<>();
+        public static final ThreadLocal<IModelData> CURRENT_MODEL_DATA = new ThreadLocal<>();
 
         @Override
-        public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType) {
-            IRenderer renderer = data.get(IRENDERER);
-            BlockAndTintGetter world = data.get(WORLD);
-            BlockPos pos = data.get(POS);
+        public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull Random rand, @NotNull IModelData data) {
+            IRenderer renderer = data.getData(IRENDERER);
+            BlockAndTintGetter world = data.getData(WORLD);
+            BlockPos pos = data.getData(POS);
             if (renderer != null) {
                 CURRENT_MODEL_DATA.set(data);
-                CURRENT_RENDER_TYPE.set(renderType);
                 var quads = renderer.renderModel(world, pos, state, side, rand);
                 if (renderer.reBakeCustomQuads() && state != null && world != null && pos != null) {
                     return CustomBakedModel.reBakeCustomQuads(quads, world, pos, state, side, renderer.reBakeCustomQuadsOffset());
                 }
                 CURRENT_MODEL_DATA.remove();
-                CURRENT_RENDER_TYPE.remove();
                 return quads;
             }
             return Collections.emptyList();
@@ -134,15 +130,15 @@ public class LDLRendererModel implements IUnbakedGeometry<LDLRendererModel> {
 
 
         @Override
-        public @NotNull ModelData getModelData(@NotNull BlockAndTintGetter level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull ModelData modelData) {
+        public @NotNull IModelData getModelData(@NotNull BlockAndTintGetter level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull IModelData modelData) {
             if (state.getBlock() instanceof IBlockRendererProvider rendererProvider) {
                 IRenderer renderer = rendererProvider.getRenderer(state);
                 if (renderer != null) {
-                    modelData = ModelData.builder()
-                            .with(IRENDERER, renderer)
-                            .with(WORLD, level)
-                            .with(POS, pos)
-                            .with(MODEL_DATA, modelData)
+                    modelData = new ModelDataMap.Builder()
+                            .withInitial(IRENDERER, renderer)
+                            .withInitial(WORLD, level)
+                            .withInitial(POS, pos)
+                            .withInitial(MODEL_DATA, modelData)
                             .build();
                 }
             }
@@ -150,8 +146,8 @@ public class LDLRendererModel implements IUnbakedGeometry<LDLRendererModel> {
         }
 
         @Override
-        public TextureAtlasSprite getParticleIcon(@NotNull ModelData data) {
-            IRenderer renderer = data.get(IRENDERER);
+        public TextureAtlasSprite getParticleIcon(@NotNull IModelData data) {
+            IRenderer renderer = data.getData(IRENDERER);
             if (renderer != null) {
                 CURRENT_MODEL_DATA.set(data);
                 var texture = renderer.getParticleTexture();
@@ -163,14 +159,18 @@ public class LDLRendererModel implements IUnbakedGeometry<LDLRendererModel> {
 
     }
 
-    public static final class Loader implements IGeometryLoader<LDLRendererModel> {
+    public static final class Loader implements IModelLoader<LDLRendererModel> {
 
         public static final Loader INSTANCE = new Loader();
         private Loader() {}
 
         @Override
-        public LDLRendererModel read(JsonObject jsonObject, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+        public LDLRendererModel read(JsonDeserializationContext deserializationContext, JsonObject modelContents) {
             return LDLRendererModel.INSTANCE;
+        }
+
+        @Override
+        public void onResourceManagerReload(ResourceManager resourceManager) {
         }
     }
 }

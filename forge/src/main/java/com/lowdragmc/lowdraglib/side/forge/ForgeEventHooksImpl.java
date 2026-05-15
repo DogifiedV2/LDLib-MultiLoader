@@ -27,21 +27,21 @@ public class ForgeEventHooksImpl {
     @OnlyIn(Dist.CLIENT)
     public static void postBackgroundRenderedEvent(Screen screen, PoseStack poseStack) {
         RenderSystem.depthMask(true);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new ScreenEvent.BackgroundRendered(screen, poseStack));
+        MinecraftForge.EVENT_BUS.post(new ScreenEvent.BackgroundDrawnEvent(screen, poseStack));
         RenderSystem.depthMask(false);
     }
 
     @OnlyIn(Dist.CLIENT)
     public static void postRenderBackgroundEvent(AbstractContainerScreen<?> guiContainer, PoseStack poseStack, int mouseX, int mouseY) {
         RenderSystem.depthMask(true);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new ContainerScreenEvent.Render.Background(guiContainer, poseStack, mouseX, mouseY));
+        MinecraftForge.EVENT_BUS.post(new ContainerScreenEvent.DrawBackground(guiContainer, poseStack, mouseX, mouseY));
         RenderSystem.depthMask(false);
     }
 
     @OnlyIn(Dist.CLIENT)
     public static void postRenderForegroundEvent(AbstractContainerScreen<?> guiContainer, PoseStack poseStack, int mouseX, int mouseY) {
         RenderSystem.depthMask(true);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new ContainerScreenEvent.Render.Foreground(guiContainer, poseStack, mouseX, mouseY));
+        MinecraftForge.EVENT_BUS.post(new ContainerScreenEvent.DrawForeground(guiContainer, poseStack, mouseX, mouseY));
         RenderSystem.depthMask(false);
     }
 }

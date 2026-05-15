@@ -199,7 +199,8 @@ public class HsbColorWidget extends Widget implements IConfigurableWidget {
 		renderMain(pose, builder, x, y, width, height);
 		renderColorSlide(pose, builder, x, y, width, height);
 
-		BufferUploader.drawWithShader(builder.end());
+		builder.end();
+		BufferUploader.end(builder);
 	}
 
 	@Environment(EnvType.CLIENT)

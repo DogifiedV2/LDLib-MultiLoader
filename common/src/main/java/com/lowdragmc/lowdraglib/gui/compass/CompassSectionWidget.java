@@ -25,7 +25,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.Util;
 import net.minecraft.core.Registry;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.tags.TagKey;
@@ -90,7 +90,7 @@ public class CompassSectionWidget extends WidgetGroup {
         // Reset View
         addWidget(new ButtonWidget(10, 10, 20, 20,
                 new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture(), Icons.ROTATION),
-                cd -> resetFitScale()).setHoverTooltips(Component.translatable("ldlib.gui.compass.reset_view")));
+                cd -> resetFitScale()).setHoverTooltips(new TranslatableComponent("ldlib.gui.compass.reset_view")));
 
         // Edit Mode
         if (CompassManager.INSTANCE.devMode) {
@@ -98,7 +98,7 @@ public class CompassSectionWidget extends WidgetGroup {
                     .setSupplier(() -> editMode)
                     .setTexture(new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture(), Icons.EDIT_OFF),
                             new GuiTextureGroup(ColorPattern.T_CYAN.rectTexture(), Icons.EDIT_ON))
-                    .setHoverTooltips(Component.translatable("ldlib.gui.compass.edit_mode")));
+                    .setHoverTooltips(new TranslatableComponent("ldlib.gui.compass.edit_mode")));
         }
 
         addWidget(editModeWidget = new WidgetGroup(0, 0, getSize().width, getSize().height));
@@ -107,7 +107,7 @@ public class CompassSectionWidget extends WidgetGroup {
 
         editModeWidget.addWidget(new ButtonWidget(40, 30, 20, 20,
                 new GuiTextureGroup(ColorPattern.T_RED.rectTexture(), Icons.SAVE), cd -> saveSection())
-                .setHoverTooltips(Component.translatable("ldlib.gui.editor.menu.save")));
+                .setHoverTooltips(new TranslatableComponent("ldlib.gui.editor.menu.save")));
 
         TextBoxWidget textBox;;
         editModeWidget.addWidget(textBox = new TextBoxWidget(getSize().width - 200, 10, 200,
@@ -122,7 +122,7 @@ public class CompassSectionWidget extends WidgetGroup {
                 textBox.setContent(List.of("ldlib.gui.compass.mode.%s.tooltip".formatted(mode.name().toLowerCase())));
             })
                     .setHoverTexture(new GuiTextureGroup(ResourceBorderTexture.SELECTED.copy().setColor(ColorPattern.T_RED.color), mode.icon))
-                    .setHoverTooltips(Component.translatable("ldlib.gui.compass.mode." + mode.name().toLowerCase())));
+                    .setHoverTooltips(new TranslatableComponent("ldlib.gui.compass.mode." + mode.name().toLowerCase())));
         }
 
     }
@@ -321,10 +321,10 @@ public class CompassSectionWidget extends WidgetGroup {
                         var pageLocation = selectedNode.getPage();
                         var resourceManager = Minecraft.getInstance().getResourceManager();
                         var path = "compass/pages/en_us/%s.xml".formatted(pageLocation.getPath());
-                        var option = resourceManager.getResource(new ResourceLocation(pageLocation.getNamespace(), path));
-                        var resource = option.orElseGet(() -> resourceManager.getResource(LDLib.location("compass/pages/en_us/missing.xml")).orElseThrow());
+                        var pageResourceLocation = new ResourceLocation(pageLocation.getNamespace(), path);
+                        var resourceLocation = resourceManager.hasResource(pageResourceLocation) ? pageResourceLocation : LDLib.location("compass/pages/en_us/missing.xml");
                         String content;
-                        try (var inputStream = resource.open()) {
+                        try (var inputStream = resourceManager.getResource(resourceLocation).getInputStream()) {
                             content = FileUtility.readInputStream(inputStream);
                         } catch (Exception e) {
                             content = """

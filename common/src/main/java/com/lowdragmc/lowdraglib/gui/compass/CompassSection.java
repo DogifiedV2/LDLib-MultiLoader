@@ -7,6 +7,7 @@ import com.mojang.realmsclient.util.JsonUtils;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
@@ -61,6 +62,6 @@ public class CompassSection {
     }
 
     public Component getChatComponent() {
-        return Component.translatable(sectionName.toLanguageKey("compass.section"));
+        return new TranslatableComponent("compass.section." + sectionName.getNamespace() + "." + sectionName.getPath());
     }
 }

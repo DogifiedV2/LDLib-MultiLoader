@@ -6,6 +6,8 @@ import com.lowdragmc.lowdraglib.gui.editor.annotation.DefaultValue;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.Configurator;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.StringConfigurator;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 
 import java.lang.reflect.Field;
 import java.util.function.Consumer;
@@ -28,7 +30,7 @@ public class ComponentAccessor implements IConfiguratorAccessor<Component> {
         if (field.isAnnotationPresent(DefaultValue.class)) {
             return Component.nullToEmpty(field.getAnnotation(DefaultValue.class).stringValue()[0]);
         }
-        return Component.empty();
+        return new TextComponent("");
     }
 
     @Override
@@ -36,6 +38,6 @@ public class ComponentAccessor implements IConfiguratorAccessor<Component> {
         return new StringConfigurator(name, () -> {
             Component component = supplier.get();
             return component.getString();
-        }, s -> consumer.accept(Component.translatable(s)), "", forceUpdate);
+        }, s -> consumer.accept(new TranslatableComponent(s)), "", forceUpdate);
     }
 }

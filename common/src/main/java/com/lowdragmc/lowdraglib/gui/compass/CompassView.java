@@ -16,7 +16,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -122,14 +122,14 @@ public class CompassView extends WidgetGroup {
             this.addWidget(new SwitchWidget(0, 0, 20, 20, (cd, isPressed) -> setEditMode(isPressed)).setSupplier(() -> editMode)
                     .setTexture(new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture(), Icons.EDIT_OFF),
                             new GuiTextureGroup(ColorPattern.T_CYAN.rectTexture(), Icons.EDIT_ON))
-                    .setHoverTooltips(Component.translatable("ldlib.gui.compass.edit_mode")));
+                    .setHoverTooltips(new TranslatableComponent("ldlib.gui.compass.edit_mode")));
 
             this.addWidget(editModeWidget = new WidgetGroup(20, 0, LIST_WIDTH - 20, 20));
             editModeWidget.setVisible(false);
             editModeWidget.setActive(false);
             editModeWidget.addWidget(new ButtonWidget(0, 0, 20, 20,
                     new GuiTextureGroup(ColorPattern.T_RED.rectTexture(), Icons.SAVE), cd -> saveSections())
-                    .setHoverTooltips(Component.translatable("ldlib.gui.editor.menu.save")));
+                    .setHoverTooltips(new TranslatableComponent("ldlib.gui.editor.menu.save")));
             editModeWidget.addWidget(new ImageWidget(20, 0, LIST_WIDTH - 40, 20, new TextTexture("ldlib.gui.compass.section.edit_mode.tooltip")
                     .setWidth(LIST_WIDTH - 40)
                     .setType(TextTexture.TextType.ROLL)));
@@ -151,7 +151,7 @@ public class CompassView extends WidgetGroup {
             s.setBackground(config.getListItemBackground());
         });
         selectable.addWidget(new ImageWidget(2, 2, 16, 16, () -> new GuiTextureGroup(section.getButtonTexture()).scale(0.9f)));
-        selectable.addWidget(new ImageWidget(22, 0, LIST_WIDTH - 35, 20, new TextTexture(section.sectionName.toLanguageKey("compass.section")).setWidth(LIST_WIDTH - 35).setType(TextTexture.TextType.LEFT_HIDE)));
+        selectable.addWidget(new ImageWidget(22, 0, LIST_WIDTH - 35, 20, new TextTexture("compass.section." + section.sectionName.getNamespace() + "." + section.sectionName.getPath()).setWidth(LIST_WIDTH - 35).setType(TextTexture.TextType.LEFT_HIDE)));
         return selectable;
     }
 
@@ -407,14 +407,16 @@ public class CompassView extends WidgetGroup {
             var pageLocation = node.getPage();
             var resourceManager = Minecraft.getInstance().getResourceManager();
             var path = "compass/pages/%s/%s.xml".formatted(langKey,pageLocation.getPath());
-            var option = resourceManager.getResource(new ResourceLocation(pageLocation.getNamespace(), path));
-            if (option.isEmpty()) {
+            var resourceLocation = new ResourceLocation(pageLocation.getNamespace(), path);
+            if (!resourceManager.hasResource(resourceLocation)) {
                 path = "compass/pages/en_us/%s.xml".formatted(pageLocation.getPath());
-                option = resourceManager.getResource(new ResourceLocation(pageLocation.getNamespace(), path));
+                resourceLocation = new ResourceLocation(pageLocation.getNamespace(), path);
             }
-            var resource = option.orElseGet(() -> resourceManager.getResource(LDLib.location("compass/pages/en_us/missing.xml")).orElseThrow());
+            if (!resourceManager.hasResource(resourceLocation)) {
+                resourceLocation = LDLib.location("compass/pages/en_us/missing.xml");
+            }
             String content;
-            try (var inputStream = resource.open()) {
+            try (var inputStream = resourceManager.getResource(resourceLocation).getInputStream()) {
                 content = FileUtility.readInputStream(inputStream);
             } catch (Exception e) {
                 LDLib.LOGGER.error("loading compass page {} failed", node.getPage(), e);
@@ -472,7 +474,7 @@ public class CompassView extends WidgetGroup {
             // Reset View
             mainView.addWidget(new ButtonWidget(10, 10, 20, 20,
                     new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture(), Icons.ROTATION),
-                    cd -> openNodeContent(node)).setHoverTooltips(Component.translatable("ldlib.gui.compass.refresh")));
+                    cd -> openNodeContent(node)).setHoverTooltips(new TranslatableComponent("ldlib.gui.compass.refresh")));
         }
     }
 

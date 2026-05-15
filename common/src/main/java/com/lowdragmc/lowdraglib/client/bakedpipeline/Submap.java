@@ -1,7 +1,5 @@
 package com.lowdragmc.lowdraglib.client.bakedpipeline;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
 /**
@@ -9,8 +7,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
  * @date 2023/3/23
  * @implNote Submap
  */
-@Getter
-@AllArgsConstructor
 public class Submap implements ISubmap {
     // Submap split a cube face to four sub faces.
     public static final Submap[] uvs = new Submap[]{
@@ -61,6 +57,33 @@ public class Submap implements ISubmap {
     public final float xOffset, yOffset;
 
     private final SubmapNormalized normalized = new SubmapNormalized(this);
+
+    public Submap(float width, float height, float xOffset, float yOffset) {
+        this.width = width;
+        this.height = height;
+        this.xOffset = xOffset;
+        this.yOffset = yOffset;
+    }
+
+    @Override
+    public float getWidth() {
+        return width;
+    }
+
+    @Override
+    public float getHeight() {
+        return height;
+    }
+
+    @Override
+    public float getXOffset() {
+        return xOffset;
+    }
+
+    @Override
+    public float getYOffset() {
+        return yOffset;
+    }
 
     public float getInterpolatedU(TextureAtlasSprite sprite, float u) {
         return sprite.getU(getXOffset() + u / getWidth());

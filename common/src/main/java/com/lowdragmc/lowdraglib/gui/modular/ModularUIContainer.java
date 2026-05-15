@@ -24,12 +24,11 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class ModularUIContainer extends AbstractContainerMenu implements WidgetUIAccess {
-    public static final MenuType<ModularUIContainer> MENUTYPE = new MenuType<>((i, inventory) -> new ModularUIContainer(i));
 
     private final ModularUI modularUI;
 
     public ModularUIContainer(ModularUI modularUI, int windowID) {
-        super(MENUTYPE, windowID);
+        super(null, windowID);
         this.modularUI = modularUI;
         this.modularUI.setModularUIContainer(this);
         modularUI.mainGroup.setUiAccess(this);

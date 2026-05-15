@@ -19,6 +19,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -96,7 +97,7 @@ public class ProgressWidget extends Widget implements IConfigurableWidget {
         if ((!tooltipTexts.isEmpty() || dynamicHoverTips != null) && isMouseOverElement(mouseX, mouseY) && getHoverElement(mouseX, mouseY) == this && gui != null && gui.getModularUIGui() != null) {
             var tips = new ArrayList<>(tooltipTexts);
             if (dynamicHoverTips != null) {
-                tips.add(Component.translatable(dynamicHoverTips.apply(lastProgressValue)));
+                tips.add(new TranslatableComponent(dynamicHoverTips.apply(lastProgressValue)));
             }
             gui.getModularUIGui().setHoverTooltip(tips, ItemStack.EMPTY, null, null);
         }

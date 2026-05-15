@@ -105,21 +105,17 @@ public class Shader {
     }
 
     public static Shader loadShader(ShaderType type, ResourceLocation resourceLocation) throws IOException {
-        var maybeResource = Minecraft.getInstance().getResourceManager().getResource(resourceLocation);
-        if (maybeResource.isPresent()) {
-            var resource = maybeResource.get();
-            InputStream stream = resource.open();
-            StringBuilder stringBuilder = new StringBuilder();
-            BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
-            String line;
-            while((line = reader.readLine()) != null) {
-                stringBuilder.append(line).append('\n');
-            }
-            stream.close();
-            IOUtils.closeQuietly(stream);
-            return loadShader(type, stringBuilder.toString());
+        var resource = Minecraft.getInstance().getResourceManager().getResource(resourceLocation);
+        InputStream stream = resource.getInputStream();
+        StringBuilder stringBuilder = new StringBuilder();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
+        String line;
+        while((line = reader.readLine()) != null) {
+            stringBuilder.append(line).append('\n');
         }
-        throw new IOException("found no resource with ID " + resourceLocation);
+        stream.close();
+        IOUtils.closeQuietly(stream);
+        return loadShader(type, stringBuilder.toString());
     }
 
     public enum ShaderType {

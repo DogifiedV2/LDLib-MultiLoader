@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.feature.ConfiguredStructureFeature;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -174,39 +174,39 @@ public class VirtualChunk extends LevelChunk {
 
 	@Override
 	@Nullable
-	public StructureStart getStartForStructure(Structure structure) {
+	public StructureStart getStartForFeature(ConfiguredStructureFeature<?, ?> structure) {
 		return null;
 	}
 
 	@Override
-	public void setStartForStructure(Structure structure, StructureStart start) {
+	public void setStartForFeature(ConfiguredStructureFeature<?, ?> structure, StructureStart start) {
 	}
 
 	@Override
-	public Map<Structure, StructureStart> getAllStarts() {
+	public Map<ConfiguredStructureFeature<?, ?>, StructureStart> getAllStarts() {
 		return Collections.emptyMap();
 	}
 
 	@Override
-	public void setAllStarts(Map<Structure, StructureStart> structureStarts) {
+	public void setAllStarts(Map<ConfiguredStructureFeature<?, ?>, StructureStart> structureStarts) {
 	}
 
 	@Override
-	public LongSet getReferencesForStructure(Structure structure) {
+	public LongSet getReferencesForFeature(ConfiguredStructureFeature<?, ?> structure) {
 		return LongSets.emptySet();
 	}
 
 	@Override
-	public void addReferenceForStructure(Structure structure, long reference) {
+	public void addReferenceForFeature(ConfiguredStructureFeature<?, ?> structure, long reference) {
 	}
 
 	@Override
-	public Map<Structure, LongSet> getAllReferences() {
+	public Map<ConfiguredStructureFeature<?, ?>, LongSet> getAllReferences() {
 		return Collections.emptyMap();
 	}
 
 	@Override
-	public void setAllReferences(Map<Structure, LongSet> structureReferences) {
+	public void setAllReferences(Map<ConfiguredStructureFeature<?, ?>, LongSet> structureReferences) {
 	}
 
 	@Override

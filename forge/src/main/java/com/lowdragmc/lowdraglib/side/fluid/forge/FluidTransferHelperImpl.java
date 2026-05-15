@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.NotNull;
@@ -81,7 +81,7 @@ public class FluidTransferHelperImpl {
         if (state.hasBlockEntity()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity != null) {
-                var handler = blockEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, direction);
+                var handler = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction);
                 if (handler.isPresent()) {
                     return toFluidTransfer(handler.orElse(null));
                 }
@@ -93,7 +93,7 @@ public class FluidTransferHelperImpl {
     public static IFluidTransfer getFluidTransfer(IItemTransfer itemTransfer, int slot) {
         var itemStack = itemTransfer.getStackInSlot(slot);
         if (!itemStack.isEmpty()) {
-            var handler = itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM);
+            var handler = itemStack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY);
             if (handler.isPresent()) {
                 return toFluidTransfer(handler.orElse(null));
             }
@@ -104,7 +104,7 @@ public class FluidTransferHelperImpl {
     public static IFluidTransfer getFluidTransfer(Player player, AbstractContainerMenu screenHandler) {
         var itemStack = screenHandler.getCarried();
         if (!itemStack.isEmpty()) {
-            var handler = itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM);
+            var handler = itemStack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY);
             if (handler.isPresent()) {
                 return toFluidTransfer(handler.orElse(null));
             }
@@ -115,7 +115,7 @@ public class FluidTransferHelperImpl {
     public static IFluidTransfer getFluidTransfer(Player player, InteractionHand hand) {
         var itemStack = player.getItemInHand(hand);
         if (!itemStack.isEmpty()) {
-            var handler = itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM);
+            var handler = itemStack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY);
             if (handler.isPresent()) {
                 return toFluidTransfer(handler.orElse(null));
             }
@@ -126,7 +126,7 @@ public class FluidTransferHelperImpl {
     public static IFluidTransfer getFluidTransfer(Player player, int slot) {
         var itemStack = player.getInventory().getItem(slot);
         if (!itemStack.isEmpty()) {
-            var handler = itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM);
+            var handler = itemStack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY);
             if (handler.isPresent()) {
                 return toFluidTransfer(handler.orElse(null));
             }
@@ -146,7 +146,7 @@ public class FluidTransferHelperImpl {
         if (state.hasBlockEntity()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity != null) {
-                var cap = blockEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, direction).resolve();
+                var cap = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction).resolve();
                 if (cap.isPresent()) {
                     var target = cap.get();
                     for (int srcIndex = 0; srcIndex < source.getTanks(); srcIndex++) {
@@ -177,7 +177,7 @@ public class FluidTransferHelperImpl {
         if (state.hasBlockEntity()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity != null) {
-                var cap = blockEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, direction).resolve();
+                var cap = blockEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, direction).resolve();
                 if (cap.isPresent()) {
                     var source = cap.get();
                     for (int srcIndex = 0; srcIndex < source.getTanks(); srcIndex++) {

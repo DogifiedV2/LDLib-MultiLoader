@@ -11,9 +11,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.common.SoundActions;
-import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.FluidAttributes;
 
 import javax.annotation.Nullable;
 
@@ -33,46 +31,46 @@ public class FluidHelperImpl {
     }
 
     public static long getBucket() {
-        return FluidType.BUCKET_VOLUME;
+        return FluidAttributes.BUCKET_VOLUME;
     }
 
     public static int getColor(FluidStack fluidStack) {
-        return IClientFluidTypeExtensions.of(fluidStack.getFluid()).getTintColor(toFluidStack(fluidStack));
+        return fluidStack.getFluid().getAttributes().getColor(toFluidStack(fluidStack));
     }
 
     @Nullable
     @OnlyIn(Dist.CLIENT)
     public static TextureAtlasSprite getStillTexture(FluidStack fluidStack) {
-        var texture = IClientFluidTypeExtensions.of(fluidStack.getFluid()).getStillTexture(toFluidStack(fluidStack));
+        var texture = fluidStack.getFluid().getAttributes().getStillTexture(toFluidStack(fluidStack));
         return texture == null ? null : Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
     }
 
     public static Component getDisplayName(FluidStack fluidStack) {
-        return fluidStack.getFluid().getFluidType().getDescription(toFluidStack(fluidStack));
+        return fluidStack.getFluid().getAttributes().getDisplayName(toFluidStack(fluidStack));
     }
 
     public static int getTemperature(FluidStack fluidStack) {
-        return fluidStack.getFluid().getFluidType().getTemperature(toFluidStack(fluidStack));
+        return fluidStack.getFluid().getAttributes().getTemperature(toFluidStack(fluidStack));
     }
 
     public static boolean isLighterThanAir(FluidStack fluidStack) {
-        return fluidStack.getFluid().getFluidType().isLighterThanAir();
+        return fluidStack.getFluid().getAttributes().isLighterThanAir();
     }
 
     public static boolean canBePlacedInWorld(FluidStack fluidStack, BlockAndTintGetter level, BlockPos pos) {
-        return fluidStack.getFluid().getFluidType().canBePlacedInLevel(level, pos, toFluidStack(fluidStack));
+        return fluidStack.getFluid().getAttributes().canBePlacedInWorld(level, pos, toFluidStack(fluidStack));
     }
 
     public static boolean doesVaporize(FluidStack fluidStack, Level level, BlockPos pos) {
-        return fluidStack.getFluid().getFluidType().isVaporizedOnPlacement(level, pos, toFluidStack(fluidStack));
+        return fluidStack.getFluid().getAttributes().doesVaporize(level, pos, toFluidStack(fluidStack));
     }
 
     public static SoundEvent getEmptySound(FluidStack fluidStack) {
-        return fluidStack.getFluid().getFluidType().getSound(toFluidStack(fluidStack), SoundActions.BUCKET_EMPTY);
+        return fluidStack.getFluid().getAttributes().getEmptySound(toFluidStack(fluidStack));
     }
 
     public static SoundEvent getFillSound(FluidStack fluidStack) {
-        return fluidStack.getFluid().getFluidType().getSound(toFluidStack(fluidStack), SoundActions.BUCKET_FILL);
+        return fluidStack.getFluid().getAttributes().getFillSound(toFluidStack(fluidStack));
     }
 
     public static Object toRealFluidStack(FluidStack fluidStack) {

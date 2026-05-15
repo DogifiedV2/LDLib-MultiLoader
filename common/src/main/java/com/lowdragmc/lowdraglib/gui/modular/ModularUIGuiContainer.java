@@ -10,8 +10,6 @@ import com.lowdragmc.lowdraglib.networking.s2c.SPacketUIWidgetUpdate;
 import com.lowdragmc.lowdraglib.side.ForgeEventHooks;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.emi.emi.runtime.EmiDrawContext;
-import dev.emi.emi.screen.EmiScreenManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
@@ -128,15 +126,6 @@ public class ModularUIGuiContainer extends AbstractContainerScreen<ModularUICont
         modularUI.mainGroup.drawInBackground(poseStack, mouseX, mouseY, partialTicks);
         if (Platform.isForge()) ForgeEventHooks.postRenderBackgroundEvent(this, poseStack, mouseX, mouseY);
 
-        if (LDLib.isEmiLoaded()) {
-            RenderSystem.enableDepthTest();
-            RenderSystem.depthMask(true);
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
-            EmiScreenManager.render(EmiDrawContext.wrap(poseStack), mouseX, mouseY, partialTicks);
-            RenderSystem.disableDepthTest();
-            RenderSystem.depthMask(false);
-        }
-
         modularUI.mainGroup.drawInForeground(poseStack, mouseX, mouseY, partialTicks);
 
         if (draggingElement != null) {
@@ -165,14 +154,6 @@ public class ModularUIGuiContainer extends AbstractContainerScreen<ModularUICont
         RenderSystem.applyModelViewMatrix();
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(true);
-
-        if (LDLib.isEmiLoaded()) {
-            posestack.pushPose();
-            posestack.translate(0, 0, 200);
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
-            EmiScreenManager.drawForeground(EmiDrawContext.wrap(poseStack), mouseX, mouseY, partialTicks);
-            posestack.popPose();
-        }
     }
 
     public void setHoveredSlot(Slot hoveredSlot) {

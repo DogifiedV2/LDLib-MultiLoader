@@ -9,10 +9,6 @@ String getConfig(String key) {
 def mod_id = getConfig("mod_id")
 def minecraft_version = getConfig("minecraft_version")
 def fabric_loader_version = getConfig("fabric_loader_version")
-def jei_version = getConfig("jei_version")
-def rei_version = getConfig("rei_version")
-def kjs_version = getConfig("kjs_version")
-def emi_version = getConfig("emi_version")
 
 
 loom {
@@ -41,23 +37,6 @@ dependencies {
     // We depend on fabric loader here to use the fabric @Environment annotations and get the mixin dependencies
     // Do NOT use other classes from fabric loader
     modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
-
-    // JEI
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
-
-    // REI
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}")
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}")
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
-
-    // EMI
-    modCompileOnly("dev.emi:emi-fabric:${emi_version}:api")
-    modCompileOnly("dev.emi:emi-fabric:${emi_version}")
-
-    // KJS
-    modCompileOnly("dev.latvian.mods:kubejs-fabric:${kjs_version}")
 }
 
 publishing {

@@ -37,7 +37,7 @@ public interface IRecipeIngredientSlot extends IIngredientSlot {
     }
 
     /**
-     * support {@link mezz.jei.api.gui.ingredient.IRecipeSlotTooltipCallback}
+     * support recipe slot tooltip callbacks
      */
     default void addTooltipCallback(Consumer<List<Component>> callback) {
 

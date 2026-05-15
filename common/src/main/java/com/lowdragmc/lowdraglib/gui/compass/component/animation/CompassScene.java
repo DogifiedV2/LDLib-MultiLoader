@@ -411,7 +411,7 @@ public class CompassScene extends WidgetGroup implements ISceneBlockRenderHook, 
         }
         entity = (entity == null && entityInfo.getEntityType() != null) ? entityInfo.getEntityType().create(world) : entity;
         if (entity == null && entityInfo.getEntityType() == EntityType.PLAYER) {
-            entity = new RemotePlayer(world.getAsClientWorld().get(), Minecraft.getInstance().player.getGameProfile(), null);
+            entity = new RemotePlayer(world.getAsClientWorld().get(), Minecraft.getInstance().player.getGameProfile());
         }
         if (entity != null) {
             entity.setId(entityInfo.getId());

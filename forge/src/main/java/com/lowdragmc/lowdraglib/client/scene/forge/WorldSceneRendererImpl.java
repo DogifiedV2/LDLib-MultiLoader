@@ -6,10 +6,11 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.EmptyModelData;
+
+import java.util.Random;
 
 /**
  * @author KilaBash
@@ -19,12 +20,12 @@ import net.minecraftforge.client.model.data.ModelData;
 public class WorldSceneRendererImpl {
 
     public static boolean canRenderInLayer(BlockState state, RenderType renderType) {
-        return ItemBlockRenderTypes.getRenderLayers(state).contains(renderType);
+        return ItemBlockRenderTypes.canRenderInLayer(state, renderType);
     }
 
-    public static void renderBlocksForge(BlockRenderDispatcher blockRenderDispatcher, BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, RandomSource random, RenderType renderType) {
+    public static void renderBlocksForge(BlockRenderDispatcher blockRenderDispatcher, BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, Random random, RenderType renderType) {
         var te = level.getBlockEntity(pos);
-        blockRenderDispatcher.renderBatched(state, pos, level, poseStack, consumer, false, random, te == null ? ModelData.EMPTY : te.getModelData(), renderType, true);
+        blockRenderDispatcher.renderBatched(state, pos, level, poseStack, consumer, false, random, te == null ? EmptyModelData.INSTANCE : te.getModelData());
     }
 
 }

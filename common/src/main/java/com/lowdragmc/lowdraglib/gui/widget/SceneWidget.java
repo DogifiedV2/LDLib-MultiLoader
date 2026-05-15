@@ -14,9 +14,7 @@ import com.lowdragmc.lowdraglib.utils.interpolate.Interpolator;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
-import dev.emi.emi.api.stack.EmiStack;
 import lombok.Getter;
-import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -383,12 +381,6 @@ public class SceneWidget extends WidgetGroup {
     public Object getXEIIngredientOverMouse(double mouseX, double mouseY) {
         Object result = super.getXEIIngredientOverMouse(mouseX, mouseY);
         if (result == null && hoverItem != null && !hoverItem.isEmpty()) {
-            if (LDLib.isReiLoaded()) {
-                return EntryStacks.of(hoverItem);
-            }
-            if (LDLib.isEmiLoaded()) {
-                return EmiStack.of(hoverItem);
-            }
             return hoverItem;
         }
         return result;

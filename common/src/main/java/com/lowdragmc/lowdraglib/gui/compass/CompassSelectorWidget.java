@@ -33,7 +33,7 @@ public class CompassSelectorWidget extends WidgetGroup {
         Map<ResourceLocation, List<CompassNode>> map = nodes.stream().collect(Collectors.groupingBy(n -> n.getSection().getSectionName()));
         int y = 3;
         for (var entry : map.entrySet()) {
-            listGroup.addWidget(new LabelWidget(2, y, entry.getKey().toLanguageKey("compass.section")));
+            listGroup.addWidget(new LabelWidget(2, y, "compass.section." + entry.getKey().getNamespace() + "." + entry.getKey().getPath()));
             y += 12;
             int x = 0;
             for (var node : entry.getValue()) {
@@ -49,7 +49,7 @@ public class CompassSelectorWidget extends WidgetGroup {
                 }
                 listGroup.addWidget(new ButtonWidget(x + 2, y + 2, 20, 20, new GuiTextureGroup(background, new GuiTextureGroup(buttonTexture).scale(0.8f)), cd -> {
                     CompassManager.INSTANCE.openCompass(node);
-                }).setHoverTexture(new GuiTextureGroup(hoverBackground, new GuiTextureGroup(buttonTexture).scale(0.8f))).setHoverTooltips(node.getNodeName().toLanguageKey("compass.node")));
+                }).setHoverTexture(new GuiTextureGroup(hoverBackground, new GuiTextureGroup(buttonTexture).scale(0.8f))).setHoverTooltips("compass.node." + node.getNodeName().getNamespace() + "." + node.getNodeName().getPath()));
                 x += 25;
                 if (x > 175) {
                     x = 0;

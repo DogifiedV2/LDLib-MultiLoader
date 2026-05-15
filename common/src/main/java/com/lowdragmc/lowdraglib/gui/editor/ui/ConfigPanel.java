@@ -12,6 +12,7 @@ import com.lowdragmc.lowdraglib.utils.Position;
 import com.lowdragmc.lowdraglib.utils.Size;
 import lombok.Getter;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -24,8 +25,8 @@ import java.util.function.Consumer;
 public class ConfigPanel extends WidgetGroup {
     public static final int WIDTH = 252;
     public static class Tab {
-        public static final Tab WIDGET = createTab(Icons.WIDGET_SETTING, Component.translatable("ldlib.gui.editor.config_panel.tabs.widget"));
-        public static final Tab RESOURCE = createTab(Icons.RESOURCE_SETTING, Component.translatable("ldlib.gui.editor.config_panel.tabs.resource"));
+        public static final Tab WIDGET = createTab(Icons.WIDGET_SETTING, new TranslatableComponent("ldlib.gui.editor.config_panel.tabs.widget"));
+        public static final Tab RESOURCE = createTab(Icons.RESOURCE_SETTING, new TranslatableComponent("ldlib.gui.editor.config_panel.tabs.resource"));
 
         public final ResourceTexture icon;
         public final Component tooltip;

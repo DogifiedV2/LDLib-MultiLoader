@@ -17,12 +17,7 @@
     "accessor.AbstractContainerScreenAccessor",
     "accessor.MouseHandlerAccessor",
     "accessor.ParticleEngineAccessor",
-    "accessor.VertexFormatAccessor",
-    "emi.RecipeScreenMixin",
-    "emi.WidgetGroupMixin",
-    "jei.RecipesGuiAccessor",
-    "jei.RecipesGuiMixin",
-    "jei.RecipeSlotAccessor"
+    "accessor.VertexFormatAccessor"
   ],
   "mixins": [
     "BlockEntityMixin",
@@ -32,12 +27,7 @@
     "accessor.AbstractContainerMenuAccessor",
     "accessor.EntityAccessor",
     "accessor.ServerPlayerAccessor",
-    "accessor.SlotAccessor",
-    "emi.EmiRenderHelperMixin",
-    "emi.SlotWidgetAccessor",
-    "jei.JeiRecipeLayoutMixin",
-    "jei.RecipeLayoutAccessor",
-    "jei.RecipeSlotsAccessor"
+    "accessor.SlotAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

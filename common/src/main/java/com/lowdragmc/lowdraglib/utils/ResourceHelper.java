@@ -20,7 +20,7 @@ public class ResourceHelper {
 
     public static boolean isResourceExist(ResourceLocation rs) {
         if (LDLib.isClient()) {
-            return Minecraft.getInstance().getResourceManager().getResource(rs).isPresent();
+            return Minecraft.getInstance().getResourceManager().hasResource(rs);
         } else {
             return false;
         }

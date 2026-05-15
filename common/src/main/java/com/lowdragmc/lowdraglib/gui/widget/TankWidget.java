@@ -1,6 +1,5 @@
 package com.lowdragmc.lowdraglib.gui.widget;
 
-import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.Platform;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.Configurable;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
@@ -14,7 +13,6 @@ import com.lowdragmc.lowdraglib.gui.texture.ResourceBorderTexture;
 import com.lowdragmc.lowdraglib.gui.util.DrawerHelper;
 import com.lowdragmc.lowdraglib.gui.util.TextFormattingUtil;
 import com.lowdragmc.lowdraglib.jei.IngredientIO;
-import com.lowdragmc.lowdraglib.jei.JEIPlugin;
 import com.lowdragmc.lowdraglib.misc.FluidStorage;
 import com.lowdragmc.lowdraglib.side.fluid.*;
 import com.lowdragmc.lowdraglib.utils.CycleFluidTransfer;
@@ -23,33 +21,23 @@ import com.lowdragmc.lowdraglib.utils.Size;
 import com.lowdragmc.lowdraglib.utils.TagOrCycleFluidTransfer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.datafixers.util.Either;
-import com.mojang.datafixers.util.Pair;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
-import me.shedaniel.rei.api.common.util.EntryStacks;
-import mezz.jei.api.helpers.IPlatformFluidHelper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
@@ -60,8 +48,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @SuppressWarnings("unused")
 @LDLRegister(name = "fluid_slot", group = "widget.container")
@@ -189,16 +175,6 @@ public class TankWidget extends Widget implements IRecipeIngredientSlot, IConfig
             } else if (this.fluidTank instanceof TagOrCycleFluidTransfer transfer) {
                 return getXEIIngredientsFromTagOrCycleTransfer(transfer, tank).get(0);
             }
-
-            if (LDLib.isJeiLoaded()) {
-                return JEICallWrapper.getPlatformFluidTypeForJEI(lastFluidInTank, getPosition(), getSize());
-            }
-            if (LDLib.isReiLoaded()) {
-                return EntryStacks.of(dev.architectury.fluid.FluidStack.create(lastFluidInTank.getFluid(), lastFluidInTank.getAmount(), lastFluidInTank.getTag()));
-            }
-            if (LDLib.isEmiLoaded()) {
-                return EmiStack.of(lastFluidInTank.getFluid(), lastFluidInTank.getTag(), lastFluidInTank.getAmount()).setChance(XEIChance);
-            }
         }
         return null;
     }
@@ -213,62 +189,15 @@ public class TankWidget extends Widget implements IRecipeIngredientSlot, IConfig
             return getXEIIngredientsFromTagOrCycleTransfer(transfer, tank);
         }
 
-        if (LDLib.isJeiLoaded()) {
-            return List.of(JEICallWrapper.getPlatformFluidTypeForJEI(lastFluidInTank, getPosition(), getSize()));
-        }
-        if (LDLib.isReiLoaded()) {
-            return List.of(EntryStacks.of(dev.architectury.fluid.FluidStack.create(lastFluidInTank.getFluid(), lastFluidInTank.getAmount(), lastFluidInTank.getTag())));
-        }
-        if (LDLib.isEmiLoaded()) {
-            return List.of(EmiStack.of(lastFluidInTank.getFluid(), lastFluidInTank.getTag(), lastFluidInTank.getAmount()).setChance(XEIChance));
-        }
         return List.of(FluidHelper.toRealFluidStack(lastFluidInTank));
     }
 
     private List<Object> getXEIIngredientsFromCycleTransfer(CycleFluidTransfer transfer, int index) {
-        var stream = transfer.getStackList(index).stream();
-        if (LDLib.isJeiLoaded()) {
-            return stream.filter(fluid -> !fluid.isEmpty()).map(fluid -> JEICallWrapper.getPlatformFluidTypeForJEI(fluid, getPosition(), getSize())).toList();
-        } else if (LDLib.isReiLoaded()) {
-            return REICallWrapper.getReiIngredients(stream);
-        } else if (LDLib.isEmiLoaded()) {
-            return EMICallWrapper.getEmiIngredients(stream, getXEIChance());
-        }
         return Collections.emptyList();
     }
 
     private List<Object> getXEIIngredientsFromTagOrCycleTransfer(TagOrCycleFluidTransfer transfer, int index) {
-        Either<List<Pair<TagKey<Fluid>, Long>>, List<FluidStack>> either = transfer
-                .getStacks()
-                .get(index);
-        var ref = new Object() {
-            List<Object> returnValue = Collections.emptyList();
-        };
-        either.ifLeft(list -> {
-            if (LDLib.isJeiLoaded()) {
-                ref.returnValue = list.stream()
-                        .flatMap(pair -> Registry.FLUID
-                                .getTag(pair.getFirst())
-                                .stream()
-                                .flatMap(HolderSet.ListBacked::stream)
-                                .map(fluid -> JEICallWrapper.getPlatformFluidTypeForJEI(FluidStack.create(fluid.value(), pair.getSecond()), getPosition(), getSize())))
-                        .collect(Collectors.toList());
-            } else if (LDLib.isReiLoaded()) {
-                ref.returnValue = REICallWrapper.getReiIngredients(list);
-            } else if (LDLib.isEmiLoaded()) {
-                ref.returnValue = EMICallWrapper.getEmiIngredients(list, getXEIChance());
-            }
-        }).ifRight(fluids -> {
-            var stream = fluids.stream();
-            if (LDLib.isJeiLoaded()) {
-                ref.returnValue = stream.filter(fluid -> !fluid.isEmpty()).map(fluid -> JEICallWrapper.getPlatformFluidTypeForJEI(fluid, getPosition(), getSize())).toList();
-            } else if (LDLib.isReiLoaded()) {
-                ref.returnValue = REICallWrapper.getReiIngredients(stream);
-            } else if (LDLib.isEmiLoaded()) {
-                ref.returnValue = EMICallWrapper.getEmiIngredients(stream, getXEIChance());
-            }
-        });
-        return ref.returnValue;
+        return Collections.emptyList();
     }
 
     @Override
@@ -359,17 +288,17 @@ public class TankWidget extends Widget implements IRecipeIngredientSlot, IConfig
             List<Component> tooltips = new ArrayList<>();
             if (lastFluidInTank != null && !lastFluidInTank.isEmpty()) {
                 tooltips.add(FluidHelper.getDisplayName(lastFluidInTank));
-                tooltips.add(Component.translatable("ldlib.fluid.amount", lastFluidInTank.getAmount(), lastTankCapacity).append(" " + FluidHelper.getUnit()));
+                tooltips.add(new TranslatableComponent("ldlib.fluid.amount", lastFluidInTank.getAmount(), lastTankCapacity).append(" " + FluidHelper.getUnit()));
                 if (!Platform.isForge()) {
-                    tooltips.add(Component.literal("§6mB:§r %d/%d".formatted(lastFluidInTank.getAmount() * 1000 / FluidHelper.getBucket(), lastTankCapacity * 1000 / FluidHelper.getBucket())).append(" " + "mB"));
+                    tooltips.add(new TextComponent("§6mB:§r %d/%d".formatted(lastFluidInTank.getAmount() * 1000 / FluidHelper.getBucket(), lastTankCapacity * 1000 / FluidHelper.getBucket())).append(" " + "mB"));
                 }
-                tooltips.add(Component.translatable("ldlib.fluid.temperature", FluidHelper.getTemperature(lastFluidInTank)));
-                tooltips.add(Component.translatable(FluidHelper.isLighterThanAir(lastFluidInTank) ? "ldlib.fluid.state_gas" : "ldlib.fluid.state_liquid"));
+                tooltips.add(new TranslatableComponent("ldlib.fluid.temperature", FluidHelper.getTemperature(lastFluidInTank)));
+                tooltips.add(new TranslatableComponent(FluidHelper.isLighterThanAir(lastFluidInTank) ? "ldlib.fluid.state_gas" : "ldlib.fluid.state_liquid"));
             } else {
-                tooltips.add(Component.translatable("ldlib.fluid.empty"));
-                tooltips.add(Component.translatable("ldlib.fluid.amount", 0, lastTankCapacity).append(" " + FluidHelper.getUnit()));
+                tooltips.add(new TranslatableComponent("ldlib.fluid.empty"));
+                tooltips.add(new TranslatableComponent("ldlib.fluid.amount", 0, lastTankCapacity).append(" " + FluidHelper.getUnit()));
                 if (!Platform.isForge()) {
-                    tooltips.add(Component.literal("§6mB:§r %d/%d".formatted(0, lastTankCapacity * 1000 / FluidHelper.getBucket())).append(" " + "mB"));
+                    tooltips.add(new TextComponent("§6mB:§r %d/%d".formatted(0, lastTankCapacity * 1000 / FluidHelper.getBucket())).append(" " + "mB"));
                 }
             }
             if (gui != null) {
@@ -559,41 +488,4 @@ public class TankWidget extends Widget implements IRecipeIngredientSlot, IConfig
         IConfigurableWidget.super.buildConfigurator(father);
     }
 
-    /**
-     * Wrapper for methods that use JEI classes so that classloading doesn't brick itself.
-     */
-    public static final class JEICallWrapper {
-        public static Object getPlatformFluidTypeForJEI(FluidStack fluidStack, Position pos, Size size) {
-            return _getPlatformFluidTypeForJEI(JEIPlugin.jeiHelpers.getPlatformFluidHelper(), fluidStack, pos, size);
-        }
-
-        private static <T> Object _getPlatformFluidTypeForJEI(IPlatformFluidHelper<T> helper, FluidStack fluidStack, Position pos, Size size) {
-            return helper.create(fluidStack.getFluid(), fluidStack.getAmount(), fluidStack.getTag());
-        }
-    }
-
-    public static final class REICallWrapper {
-        public static List<Object> getReiIngredients(Stream<FluidStack> stream) {
-            return List.of(EntryIngredient.of(stream
-                    .map(fluidStack -> dev.architectury.fluid.FluidStack.create(fluidStack.getFluid(), fluidStack.getAmount(), fluidStack.getTag()))
-                    .map(EntryStacks::of)
-                    .toList()));
-        }
-        public static List<Object> getReiIngredients(List<Pair<TagKey<Fluid>, Long>> list) {
-            return list.stream()
-                    .map(pair -> EntryIngredients.ofTag(pair.getFirst(), holder -> EntryStacks.of(dev.architectury.fluid.FluidStack.create(holder.value(), pair.getSecond()))))
-                    .collect(Collectors.toList());
-        }
-    }
-
-    public static final class EMICallWrapper {
-        public static List<Object> getEmiIngredients(Stream<FluidStack> stream, float xeiChance) {
-            return List.of(EmiIngredient.of(stream.map(fluidStack -> EmiStack.of(fluidStack.getFluid(), fluidStack.getTag(), fluidStack.getAmount())).toList()).setChance(xeiChance));
-        }
-        public static List<Object> getEmiIngredients(List<Pair<TagKey<Fluid>, Long>> list, float xeiChance) {
-            return list.stream()
-                    .map(pair -> EmiIngredient.of(pair.getFirst()).setAmount(pair.getSecond()).setChance(xeiChance))
-                    .collect(Collectors.toList());
-        }
-    }
 }

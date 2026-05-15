@@ -85,7 +85,8 @@ public class DrawerHelper {
         buffer.vertex(mat, xCoord + 16 - maskRight, yCoord + maskTop, zLevel).uv(uMax, vMin).color(fluidColor).endVertex();
         buffer.vertex(mat, xCoord, yCoord + maskTop, zLevel).uv(uMin, vMin).color(fluidColor).endVertex();
 
-        BufferUploader.drawWithShader(buffer.end());
+        buffer.end();
+        BufferUploader.end(buffer);
     }
 
     public static void drawFluidForGui(PoseStack poseStack, FluidStack contents, long tankCapacity, int startX, int startY, int widthT, int heightT) {
@@ -431,7 +432,8 @@ public class DrawerHelper {
         builder.vertex(-1.0, -1.0, 0.0).endVertex();
         builder.vertex(1.0, -1.0, 0.0).endVertex();
         builder.vertex(1.0, 1.0, 0.0).endVertex();
-        BufferUploader.draw(builder.end());
+        builder.end();
+        BufferUploader.end(builder);
     }
 
     @ExpectPlatform

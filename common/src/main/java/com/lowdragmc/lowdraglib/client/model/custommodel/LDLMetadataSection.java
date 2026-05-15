@@ -44,13 +44,13 @@ public class LDLMetadataSection {
             return METADATA_CACHE.get(res);
         }
         LDLMetadataSection ret = MISSING;
-        var resourceOptional = Minecraft.getInstance().getResourceManager().getResource(res);
-        if (resourceOptional.isPresent()) {
-            var resource = resourceOptional.get();
-            try {
-                ret = resource.metadata().getSection(Serializer.INSTANCE).get();
-            } catch (Exception ignored) {
+        try {
+            var resource = Minecraft.getInstance().getResourceManager().getResource(res);
+            LDLMetadataSection section = resource.getMetadata(Serializer.INSTANCE);
+            if (section != null) {
+                ret = section;
             }
+        } catch (Exception ignored) {
         }
         METADATA_CACHE.put(res, ret);
         return ret;

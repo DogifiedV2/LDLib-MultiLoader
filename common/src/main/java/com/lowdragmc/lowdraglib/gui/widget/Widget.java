@@ -15,7 +15,6 @@ import com.lowdragmc.lowdraglib.utils.Rect;
 import com.lowdragmc.lowdraglib.utils.Size;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.latvian.mods.rhino.util.RemapPrefixForJS;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -26,6 +25,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -48,7 +48,6 @@ import java.util.function.Supplier;
  * It's information is also synced to client
  */
 @SuppressWarnings("UnusedReturnValue")
-@RemapPrefixForJS("kjs$")
 @Configurable(name = "ldlib.gui.editor.group.basic_info", collapse = false)
 @Accessors(chain = true)
 public class Widget {
@@ -122,7 +121,7 @@ public class Widget {
     public Widget setHoverTooltips(String... tooltipText) {
         tooltipTexts.clear();
         Arrays.stream(tooltipText).filter(Objects::nonNull).filter(s->!s.isEmpty()).map(
-                Component::translatable).forEach(tooltipTexts::add);
+                TranslatableComponent::new).forEach(tooltipTexts::add);
         return this;
     }
 

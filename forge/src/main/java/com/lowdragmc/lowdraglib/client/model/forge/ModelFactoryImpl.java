@@ -1,8 +1,8 @@
 package com.lowdragmc.lowdraglib.client.model.forge;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraftforge.client.model.ForgeModelBakery;
 
 /**
  * @author KilaBash
@@ -11,7 +11,7 @@ import net.minecraft.client.resources.model.UnbakedModel;
  */
 public class ModelFactoryImpl {
     public static ModelBakery getModeBakery() {
-        return Minecraft.getInstance().getModelManager().getModelBakery();
+        return ForgeModelBakery.instance();
     }
 
     public static UnbakedModel getLDLibModel(UnbakedModel vanilla) {

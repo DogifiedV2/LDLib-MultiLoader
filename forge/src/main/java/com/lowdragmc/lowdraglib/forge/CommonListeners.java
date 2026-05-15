@@ -4,7 +4,7 @@ import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.async.AsyncThreadData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -17,8 +17,8 @@ import net.minecraftforge.fml.common.Mod;
 public class CommonListeners {
 
     @SubscribeEvent
-    public static void onWorldUnLoad(LevelEvent.Unload event) {
-        LevelAccessor world = event.getLevel();
+    public static void onWorldUnLoad(WorldEvent.Unload event) {
+        LevelAccessor world = event.getWorld();
         if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
             AsyncThreadData.getOrCreate(serverLevel).releaseExecutorService();
         }

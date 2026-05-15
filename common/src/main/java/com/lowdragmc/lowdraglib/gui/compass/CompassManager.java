@@ -115,29 +115,25 @@ public final class CompassManager implements ResourceManagerReloadListener {
         nodes.clear();
         nodePages.clear();
 
-        for (var entry : resourceManager.listResources("compass/sections", rl -> rl.getPath().endsWith(".json")).entrySet()) {
-            var key = entry.getKey();
-            var resource = entry.getValue();
-            try (var reader = new InputStreamReader(resource.open(), StandardCharsets.UTF_8)) {
+        for (var key : resourceManager.listResources("compass/sections", fileName -> fileName.endsWith(".json"))) {
+            try (var reader = new InputStreamReader(resourceManager.getResource(key).getInputStream(), StandardCharsets.UTF_8)) {
                 var path = key.getPath().replace("compass/sections/", "");
                 path = path.substring(0, path.length() - 5);
                 var section = new CompassSection(new ResourceLocation(key.getNamespace(), path), JsonParser.parseReader(reader).getAsJsonObject());
                 sections.computeIfAbsent(key.getNamespace(), k -> new HashMap<>()).put(section.sectionName, section);
             } catch (Exception e) {
-                LDLib.LOGGER.error("loading compass section {} failed", entry.getKey(), e);
+                LDLib.LOGGER.error("loading compass section {} failed", key, e);
             }
         }
 
-        for (var entry : resourceManager.listResources("compass/nodes", rl -> rl.getPath().endsWith(".json")).entrySet()) {
-            var key = entry.getKey();
-            var resource = entry.getValue();
-            try (var reader = new InputStreamReader(resource.open(), StandardCharsets.UTF_8)) {
+        for (var key : resourceManager.listResources("compass/nodes", fileName -> fileName.endsWith(".json"))) {
+            try (var reader = new InputStreamReader(resourceManager.getResource(key).getInputStream(), StandardCharsets.UTF_8)) {
                 var path = key.getPath().replace("compass/nodes/", "");
                 path = path.substring(0, path.length() - 5);
                 var node = new CompassNode(new ResourceLocation(key.getNamespace(), path), JsonParser.parseReader(reader).getAsJsonObject());
                 nodes.computeIfAbsent(key.getNamespace(), k -> new HashMap<>()).put(node.nodeName, node);
             } catch (Exception e) {
-                LDLib.LOGGER.error("loading compass node {} failed", entry.getKey(), e);
+                LDLib.LOGGER.error("loading compass node {} failed", key, e);
             }
         }
 

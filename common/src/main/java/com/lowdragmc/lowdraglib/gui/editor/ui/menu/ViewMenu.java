@@ -24,13 +24,12 @@ public class ViewMenu extends MenuTab {
     protected TreeBuilder.Menu createMenu() {
         var viewMenu = TreeBuilder.Menu.start().branch("ldlib.gui.editor.menu.view.window_size", menu -> {
             Minecraft minecraft = Minecraft.getInstance();
-            var guiScale = minecraft.options.guiScale();
             var maxScale =  !minecraft.isRunning() ? 0x7FFFFFFE : minecraft.getWindow().calculateScale(0, minecraft.isEnforceUnicode());
             for (int i = 0; i <= maxScale; i++) {
                 var finalI = i;
-                menu.leaf(guiScale.get() == i ? Icons.CHECK : IGuiTexture.EMPTY, i == 0 ? "options.guiScale.auto" : i + "", () -> {
-                    if (guiScale.get() != finalI) {
-                        guiScale.set(finalI);
+                menu.leaf(minecraft.options.guiScale == i ? Icons.CHECK : IGuiTexture.EMPTY, i == 0 ? "options.guiScale.auto" : i + "", () -> {
+                    if (minecraft.options.guiScale != finalI) {
+                        minecraft.options.guiScale = finalI;
                         Minecraft.getInstance().resizeDisplay();
                     }
                 });

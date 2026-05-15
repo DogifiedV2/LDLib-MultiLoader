@@ -11,6 +11,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
@@ -145,6 +146,6 @@ public class CompassNode {
     }
 
     public Component getChatComponent() {
-        return Component.translatable(nodeName.toLanguageKey("compass.node"));
+        return new TranslatableComponent("compass.node." + nodeName.getNamespace() + "." + nodeName.getPath());
     }
 }

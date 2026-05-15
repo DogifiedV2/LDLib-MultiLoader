@@ -221,7 +221,8 @@ public class ShaderTexture extends TransformTexture {
             buffer.vertex(mat, x + width, y + height, 0).uv(1, 0).color(color).endVertex();
             buffer.vertex(mat, x + width, y, 0).uv(1, 1).color(color).endVertex();
             buffer.vertex(mat, x, y, 0).uv(0, 1).color(color).endVertex();
-            BufferUploader.draw(buffer.end());
+            buffer.end();
+            BufferUploader.end(buffer);
 
             program.release();
         } else {

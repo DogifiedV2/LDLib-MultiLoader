@@ -1,5 +1,6 @@
 package com.lowdragmc.lowdraglib.client.forge;
 
+import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.Platform;
 import com.lowdragmc.lowdraglib.client.ClientProxy;
 import com.lowdragmc.lowdraglib.client.model.forge.LDLRendererModel;
@@ -16,14 +17,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.core.particles.ParticleType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.client.model.ForgeModelBakery;
+import net.minecraftforge.client.model.ModelLoaderRegistry;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -38,13 +41,9 @@ public class ClientProxyImpl extends CommonProxyImpl {
     }
 
     @SubscribeEvent
-    public void onRegisterClientTooltipComponentFactoriesEvent(final RegisterClientTooltipComponentFactoriesEvent event) {
-        event.register(WidgetTooltipComponent.class, WidgetClientTooltipComponent::new);
-    }
-
-    @SubscribeEvent
     public void clientSetup(final FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
+            MinecraftForgeClient.registerTooltipComponentFactory(WidgetTooltipComponent.class, WidgetClientTooltipComponent::new);
             ((ReloadableResourceManager) Minecraft.getInstance().getResourceManager()).registerReloadListener(CompassManager.INSTANCE);
             CompassManager.INSTANCE.onResourceManagerReload(Minecraft.getInstance().getResourceManager());
             ClientProxy.init();
@@ -57,8 +56,11 @@ public class ClientProxyImpl extends CommonProxyImpl {
     }
 
     @SubscribeEvent
-    public void modelRegistry(final ModelEvent.RegisterGeometryLoaders e) {
-        e.register("renderer", LDLRendererModel.Loader.INSTANCE);
+    public void modelRegistry(final ModelRegistryEvent e) {
+        ModelLoaderRegistry.registerLoader(new ResourceLocation(LDLib.MOD_ID, "renderer"), LDLRendererModel.Loader.INSTANCE);
+        for (IRenderer renderer : IRenderer.EVENT_REGISTERS) {
+            renderer.onAdditionalModel(ForgeModelBakery::addSpecialModel);
+        }
     }
 
     @SubscribeEvent
@@ -75,10 +77,4 @@ public class ClientProxyImpl extends CommonProxyImpl {
         }
     }
 
-    @SubscribeEvent
-    public void registerTextures(ModelEvent.RegisterAdditional event) {
-        for (IRenderer renderer : IRenderer.EVENT_REGISTERS) {
-            renderer.onAdditionalModel(event::register);
-        }
-    }
 }

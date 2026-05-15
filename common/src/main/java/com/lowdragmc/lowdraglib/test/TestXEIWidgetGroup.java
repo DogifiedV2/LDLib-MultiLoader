@@ -15,6 +15,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -63,7 +64,7 @@ public class TestXEIWidgetGroup extends WidgetGroup {
                 .setIngredientIO(IngredientIO.OUTPUT)
                 .setXEIChance(0.01f)
                 .setOnAddedTooltips((widget, tooltips) -> {
-                    tooltips.add(Component.literal("test tooltip").withStyle(ChatFormatting.GREEN));
+                    tooltips.add(new TextComponent("test tooltip").withStyle(ChatFormatting.GREEN));
                 })
                 .setOverlay((graphics, mouseX, mouseY, x, y, width, height) -> {
                     graphics.pushPose();

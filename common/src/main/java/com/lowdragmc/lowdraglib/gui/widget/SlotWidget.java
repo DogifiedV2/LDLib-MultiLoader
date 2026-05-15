@@ -1,6 +1,5 @@
 package com.lowdragmc.lowdraglib.gui.widget;
 
-import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.core.mixins.accessor.SlotAccessor;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.Configurable;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
@@ -14,7 +13,6 @@ import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceBorderTexture;
 import com.lowdragmc.lowdraglib.gui.util.DrawerHelper;
 import com.lowdragmc.lowdraglib.jei.IngredientIO;
-import com.lowdragmc.lowdraglib.jei.JEIPlugin;
 import com.lowdragmc.lowdraglib.misc.ItemStackTransfer;
 import com.lowdragmc.lowdraglib.side.item.IItemTransfer;
 import com.lowdragmc.lowdraglib.utils.CycleItemStackHandler;
@@ -24,30 +22,19 @@ import com.lowdragmc.lowdraglib.utils.TagOrCycleItemStackTransfer;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.datafixers.util.Either;
-import com.mojang.datafixers.util.Pair;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
-import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
@@ -61,8 +48,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @SuppressWarnings("UnusedReturnValue")
 @LDLRegister(name = "item_slot", group = "widget.container")
@@ -381,13 +366,6 @@ public class SlotWidget extends Widget implements IRecipeIngredientSlot, IConfig
                 }
             }
 
-            if (LDLib.isJeiLoaded() && !realStack.isEmpty()) {
-                return JEIPlugin.getItemIngredient(realStack, getPosition().x, getPosition().y, getSize().width, getSize().height);
-            } else if (LDLib.isReiLoaded()) {
-                return REICallWrapper.getReiIngredients(realStack);
-            } else if (LDLib.isEmiLoaded()) {
-                return EMICallWrapper.getEmiIngredients(realStack, getXEIChance());
-            }
             return realStack;
         }
         return null;
@@ -408,13 +386,6 @@ public class SlotWidget extends Widget implements IRecipeIngredientSlot, IConfig
             }
         }
 
-        if (LDLib.isJeiLoaded()) {
-            return List.of(JEIPlugin.getItemIngredient(realStack, getPosition().x, getPosition().y, getSize().width, getSize().height));
-        } else if (LDLib.isReiLoaded()) {
-            return REICallWrapper.getReiIngredients(realStack);
-        } else if (LDLib.isEmiLoaded()) {
-            return EMICallWrapper.getEmiIngredients(realStack, getXEIChance());
-        }
         return List.of(realStack);
     }
 
@@ -424,49 +395,11 @@ public class SlotWidget extends Widget implements IRecipeIngredientSlot, IConfig
     }
 
     private List<Object> getXEIIngredientsFromCycleTransfer(CycleItemStackHandler transfer, int index) {
-        var stream = transfer.getStackList(index).stream().map(this::getRealStack);
-        if (LDLib.isJeiLoaded()) {
-            return stream.filter(stack -> !stack.isEmpty()).map(item -> JEIPlugin.getItemIngredient(item, getPosition().x, getPosition().y, getSize().width, getSize().height)).toList();
-        } else if (LDLib.isReiLoaded()) {
-            return REICallWrapper.getReiIngredients(stream);
-        } else if (LDLib.isEmiLoaded()) {
-            return EMICallWrapper.getEmiIngredients(stream, getXEIChance());
-        }
         return Collections.emptyList();
     }
 
     private List<Object> getXEIIngredientsFromTagOrCycleTransfer(TagOrCycleItemStackTransfer transfer, int index) {
-        Either<List<Pair<TagKey<Item>, Integer>>, List<ItemStack>> either = transfer
-                .getStacks()
-                .get(index);
-        var ref = new Object() {
-            List<Object> returnValue = Collections.emptyList();
-        };
-        either.ifLeft(list -> {
-            if (LDLib.isJeiLoaded()) {
-                ref.returnValue = list.stream()
-                        .flatMap(pair -> Registry.ITEM
-                                .getTag(pair.getFirst())
-                                .stream()
-                                .flatMap(HolderSet.ListBacked::stream)
-                                .map(item -> JEIPlugin.getItemIngredient(getRealStack(new ItemStack(item.value(), pair.getSecond())), getPosition().x, getPosition().y, getSize().width, getSize().height)))
-                        .collect(Collectors.toList());
-            } else if (LDLib.isReiLoaded()) {
-                ref.returnValue = REICallWrapper.getReiIngredients(this::getRealStack, list);
-            } else if (LDLib.isEmiLoaded()) {
-                ref.returnValue = EMICallWrapper.getEmiIngredients(list, getXEIChance());
-            }
-        }).ifRight(items -> {
-            var stream = items.stream().map(this::getRealStack);
-            if (LDLib.isJeiLoaded()) {
-                ref.returnValue = stream.filter(stack -> !stack.isEmpty()).map(item -> JEIPlugin.getItemIngredient(item, getPosition().x, getPosition().y, getSize().width, getSize().height)).toList();
-            } else if (LDLib.isReiLoaded()) {
-                ref.returnValue = REICallWrapper.getReiIngredients(stream);
-            } else if (LDLib.isEmiLoaded()) {
-                ref.returnValue = EMICallWrapper.getEmiIngredients(stream, getXEIChance());
-            }
-        });
-        return ref.returnValue;
+        return Collections.emptyList();
     }
 
 
@@ -588,11 +521,6 @@ public class SlotWidget extends Widget implements IRecipeIngredientSlot, IConfig
             return SlotWidget.this.isEnabled() && (HOVER_SLOT == null || HOVER_SLOT == this);
         }
 
-        @Override
-        public void initialize(ItemStack stack) {
-            itemHandler.setStackInSlot(this.index, stack);
-            this.setChanged();
-        }
     }
 
     @Override
@@ -613,35 +541,5 @@ public class SlotWidget extends Widget implements IRecipeIngredientSlot, IConfig
         }.setCanPutItems(false).setCanTakeItems(false).setHandlerSlot(handler, 0)));
 
         IConfigurableWidget.super.buildConfigurator(father);
-    }
-
-    public static final class REICallWrapper {
-        public static List<Object> getReiIngredients(Stream<ItemStack> stream) {
-            return List.of(EntryIngredient.of(stream.map(EntryStacks::of).toList()));
-        }
-
-        public static List<Object> getReiIngredients(UnaryOperator<ItemStack> realStack, List<Pair<TagKey<Item>, Integer>> list) {
-            return list.stream()
-                    .map(pair -> EntryIngredients.ofTag(pair.getFirst(), holder -> EntryStacks.of(realStack.apply(new ItemStack(holder.value(), pair.getSecond())))))
-                    .collect(Collectors.toList());
-        }
-
-        public static List<Object> getReiIngredients(ItemStack stack) {
-            return List.of(EntryStacks.of(stack));
-        }
-    }
-
-    public static final class EMICallWrapper {
-        public static List<Object> getEmiIngredients(Stream<ItemStack> stream, float xeiChance) {
-            return List.of(EmiIngredient.of(stream.map(EmiStack::of).toList()).setChance(xeiChance));
-        }
-        public static List<Object> getEmiIngredients(List<Pair<TagKey<Item>, Integer>> list, float xeiChance) {
-            return list.stream()
-                    .map(pair -> EmiIngredient.of(pair.getFirst()).setAmount(pair.getSecond()).setChance(xeiChance))
-                    .collect(Collectors.toList());
-        }
-        public static List<Object> getEmiIngredients(ItemStack stack, float xeiChance) {
-            return List.of(EmiStack.of(stack).setChance(xeiChance));
-        }
     }
 }

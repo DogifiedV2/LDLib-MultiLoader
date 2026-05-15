@@ -45,7 +45,8 @@ public class ShaderUtils {
         bufferbuilder.vertex(-1, -1, 0).endVertex();
         bufferbuilder.vertex(1, -1, 0).endVertex();
         bufferbuilder.vertex(1, 1, 0).endVertex();
-        BufferUploader.draw(bufferbuilder.end());
+        bufferbuilder.end();
+        BufferUploader.end(bufferbuilder);
         Shaders.getBlitShader().clear();
 
         GlStateManager._depthMask(true);

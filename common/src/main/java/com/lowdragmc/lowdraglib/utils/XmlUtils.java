@@ -364,9 +364,9 @@ public class XmlUtils {
                 String text = node.getTextContent();
                 text = text.replaceAll("\\h*\\R+\\h*", " ");
                 if (component == null) {
-                    component = Component.literal(text).withStyle(style);
+                    component = new TextComponent(text).withStyle(style);
                 } else {
-                    component = component.append(Component.literal(text).withStyle(style));
+                    component = component.append(new TextComponent(text).withStyle(style));
                 }
             } else if (node instanceof Element nodeElement) {
                 var nodeName = nodeElement.getNodeName();
@@ -374,14 +374,14 @@ public class XmlUtils {
                     case "lang" -> {
                         var key = XmlUtils.getAsString(nodeElement, "key", "");
                         if (component == null) {
-                            component = Component.translatable(key).withStyle(style);
+                            component = new TranslatableComponent(key).withStyle(style);
                         } else {
-                            component = component.append(Component.translatable(key).withStyle(style));
+                            component = component.append(new TranslatableComponent(key).withStyle(style));
                         }
                     }
                     case "br" -> {
-                        results.add(Objects.requireNonNullElseGet(component, Component::empty));
-                        component = Component.empty();
+                        results.add(Objects.requireNonNullElseGet(component, () -> new TextComponent("")));
+                        component = new TextComponent("");
                     }
                     case "style" -> {
                         Style newStyle = style.withColor(style.getColor());
@@ -407,7 +407,7 @@ public class XmlUtils {
                             newStyle = newStyle.withObfuscated(getAsBoolean(nodeElement, "obfuscated", true));
                         }
                         if (nodeElement.hasAttribute("hover-info")) {
-                            newStyle = newStyle.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable(nodeElement.getAttribute("hover-info"))));
+                            newStyle = newStyle.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TranslatableComponent(nodeElement.getAttribute("hover-info"))));
                         }
                         if (nodeElement.hasAttribute("link")) {
                             newStyle = newStyle.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "@!" + nodeElement.getAttribute("link")));

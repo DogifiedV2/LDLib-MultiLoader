@@ -15,6 +15,8 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -64,7 +66,7 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
         super(new Position(xPosition, yPosition), new Size(width, height));
         if (isRemote()) {
             Font fontRenderer = Minecraft.getInstance().font;
-            this.textField = new EditBox(fontRenderer, xPosition, yPosition, width, height, Component.literal("text field"));
+            this.textField = new EditBox(fontRenderer, xPosition, yPosition, width, height, new TextComponent("text field"));
             this.textField.setBordered(true);
             isBordered = true;
             this.textField.setMaxLength(this.maxStringLength);
@@ -289,7 +291,7 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
             } catch (Exception ignored) { }
             return this.currentString;
         });
-        hover = Component.translatable("ldlib.gui.text_field.compound_tag");
+        hover = new TranslatableComponent("ldlib.gui.text_field.compound_tag");
         return this;
     }
 
@@ -304,7 +306,7 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
             } catch (NumberFormatException ignored) { }
             return this.currentString;
         });
-        hover = Component.translatable("ldlib.gui.text_field.resourcelocation");
+        hover = new TranslatableComponent("ldlib.gui.text_field.resourcelocation");
         return this;
     }
 
@@ -320,13 +322,13 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
             return this.currentString;
         });
         if (minValue == Long.MIN_VALUE && maxValue == Long.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.3");
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.3");
         } else if (minValue == Long.MIN_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.2", maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.2", maxValue);
         } else if (maxValue == Long.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.1", minValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.1", minValue);
         } else {
-            hover = Component.translatable("ldlib.gui.text_field.number.0", minValue, maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.0", minValue, maxValue);
         }
         return setWheelDur(1);
     }
@@ -343,13 +345,13 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
             return this.currentString;
         });
         if (minValue == Integer.MIN_VALUE && maxValue == Integer.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.3");
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.3");
         } else if (minValue == Integer.MIN_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.2", maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.2", maxValue);
         } else if (maxValue == Integer.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.1", minValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.1", minValue);
         } else {
-            hover = Component.translatable("ldlib.gui.text_field.number.0", minValue, maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.0", minValue, maxValue);
         }
         return setWheelDur(1);
     }
@@ -366,13 +368,13 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
             return this.currentString;
         });
         if (minValue == -Float.MAX_VALUE && maxValue == Float.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.3");
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.3");
         } else if (minValue == -Float.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.2", maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.2", maxValue);
         } else if (maxValue == Float.MAX_VALUE) {
-            hover = Component.translatable("ldlib.gui.text_field.number.1", minValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.1", minValue);
         } else {
-            hover = Component.translatable("ldlib.gui.text_field.number.0", minValue, maxValue);
+            hover = new TranslatableComponent("ldlib.gui.text_field.number.0", minValue, maxValue);
         }
         return setWheelDur(0.1f);
     }
@@ -431,7 +433,7 @@ public class TextFieldWidget extends Widget implements IConfigurableWidget {
                 tips.add(hover);
             }
             if (wheelDur > 0 && numberInstance != null && isFocus()) {
-                tips.add(Component.translatable("ldlib.gui.text_field.number.wheel", numberInstance.format(wheelDur)));
+                tips.add(new TranslatableComponent("ldlib.gui.text_field.number.wheel", numberInstance.format(wheelDur)));
             }
             if (!tips.isEmpty()) {
                 gui.getModularUIGui().setHoverTooltip(tips, ItemStack.EMPTY, null, null);

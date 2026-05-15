@@ -1,6 +1,5 @@
 package com.lowdragmc.lowdraglib.core.mixins;
 
-import blue.endless.jankson.annotation.Nullable;
 import com.lowdragmc.lowdraglib.client.renderer.IItemRendererProvider;
 import com.lowdragmc.lowdraglib.client.renderer.IRenderer;
 import net.minecraft.client.renderer.ItemModelShaper;
@@ -10,9 +9,9 @@ import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 @Mixin(ItemModelShaper.class)
 public class ItemModelShaperMixin {
@@ -35,7 +35,7 @@ public class ItemModelShaperMixin {
             if(renderer != null) {
                 cir.setReturnValue(SHAPES_CACHE.computeIfAbsent(renderer, r -> new BakedModel() {
                     @Override
-                    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, RandomSource random) {
+                    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, Random random) {
                         return r.renderModel(null, null, state, direction, random);
                     }
 

@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * @author KilaBash
@@ -11,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * @implNote FacadeBlockAndTintGetterImpl
  */
 public class FacadeBlockAndTintGetterImpl {
-    public static BlockState getAppearance(BlockState state, BlockAndTintGetter renderView, BlockPos pos, Direction side, @org.jetbrains.annotations.Nullable BlockState sourceState, @org.jetbrains.annotations.Nullable BlockPos sourcePos) {
-        return state.getAppearance(renderView, pos, side, sourceState, sourcePos);
+    public static BlockState getAppearance(BlockState state, BlockAndTintGetter renderView, BlockPos pos, Direction side, @Nullable BlockState sourceState, @Nullable BlockPos sourcePos) {
+        return state;
     }
 }

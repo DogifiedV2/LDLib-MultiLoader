@@ -241,7 +241,8 @@ public class GradientColorWidget extends WidgetGroup {
                 bufferBuilder.vertex(matrix, minX, minY, 0.0f).color(isWhite ? -1 : ColorPattern.GRAY.color).endVertex();
             }
         }
-        BufferUploader.drawWithShader(bufferBuilder.end());
+        bufferBuilder.end();
+        BufferUploader.end(bufferBuilder);
         RenderSystem.enableTexture();
 
         // render color bar

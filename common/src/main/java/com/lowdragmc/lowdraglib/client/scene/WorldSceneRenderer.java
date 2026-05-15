@@ -25,7 +25,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -497,15 +497,13 @@ public abstract class WorldSceneRenderer {
                         renderedBlocksMap.forEach((renderedBlocks, hook) -> {
                             renderBlocks(matrixstack, blockrendererdispatcher, layer, new VertexConsumerWrapper(buffer), renderedBlocks, hook, 0);
                         });
-                        var builder = buffer.end();
+                        buffer.end();
 
                         var vertexBuffer = vertexBuffers[i];
                         Runnable toUpload = () -> {
-                            if (!vertexBuffer.isInvalid()) {
-                                vertexBuffer.bind();
-                                vertexBuffer.upload(builder);
-                                VertexBuffer.unbind();
-                            }
+                            vertexBuffer.bind();
+                            vertexBuffer.upload(buffer);
+                            VertexBuffer.unbind();
                         };
                         CompletableFuture.runAsync(toUpload, runnable -> {
                             RenderSystem.recordRenderCall(runnable::run);
@@ -541,7 +539,7 @@ public abstract class WorldSceneRenderer {
             PoseStack matrixstack = new PoseStack();
             for (int i = 0; i < layers.size(); i++) {
                 VertexBuffer vertexbuffer = vertexBuffers[i];
-                if (vertexbuffer.isInvalid() || vertexbuffer.getFormat() == null) continue;
+                if (vertexbuffer.getFormat() == null) continue;
 
                 RenderType layer = layers.get(i);
                 if (layer == RenderType.translucent() && tileEntities != null) { // render tesr before translucent
@@ -664,7 +662,7 @@ public abstract class WorldSceneRenderer {
 
     @ExpectPlatform
     @PlatformOnly(PlatformOnly.FORGE)
-    public static void renderBlocksForge(BlockRenderDispatcher blockRenderDispatcher, BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, RandomSource random, RenderType renderType) {
+    public static void renderBlocksForge(BlockRenderDispatcher blockRenderDispatcher, BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, Random random, RenderType renderType) {
         throw new AssertionError();
     }
 

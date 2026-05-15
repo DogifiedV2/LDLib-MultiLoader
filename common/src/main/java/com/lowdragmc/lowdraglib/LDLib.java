@@ -2,12 +2,9 @@ package com.lowdragmc.lowdraglib;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.lowdragmc.lowdraglib.emi.EMIPlugin;
-import com.lowdragmc.lowdraglib.jei.JEIPlugin;
 import com.lowdragmc.lowdraglib.json.IGuiTextureTypeAdapter;
 import com.lowdragmc.lowdraglib.json.ItemStackTypeAdapter;
 import com.lowdragmc.lowdraglib.json.factory.FluidStackTypeAdapter;
-import com.lowdragmc.lowdraglib.rei.REIPlugin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -21,10 +18,7 @@ public class LDLib {
     public static final String MOD_ID = "ldlib";
     public static final String NAME = "LowDragLib";
     public static final Logger LOGGER = LoggerFactory.getLogger(NAME);
-    public static final String MODID_JEI = "jei";
     public static final String MODID_RUBIDIUM = "rubidium";
-    public static final String MODID_REI = "roughlyenoughitems";
-    public static final String MODID_EMI = "emi";
     public static final Random random = new Random();
     public static final Gson GSON = new GsonBuilder()
             .registerTypeAdapterFactory(IGuiTextureTypeAdapter.INSTANCE)
@@ -70,17 +64,14 @@ public class LDLib {
     }
 
     public static boolean isJeiLoaded() {
-        if (!isEmiLoaded() && !isReiLoaded()) {
-            return isModLoaded(MODID_JEI);
-        }
         return false;
     }
 
     public static boolean isReiLoaded() {
-        return isModLoaded(MODID_REI) && (!Platform.isClient() || REIPlugin.isReiEnabled());
+        return false;
     }
 
     public static boolean isEmiLoaded() {
-        return isModLoaded(MODID_EMI) && (!Platform.isClient() || EMIPlugin.isEmiEnabled());
+        return false;
     }
 }

@@ -3,7 +3,6 @@ package com.lowdragmc.lowdraglib.misc;
 import com.lowdragmc.lowdraglib.side.fluid.FluidHelper;
 import com.lowdragmc.lowdraglib.side.fluid.FluidStack;
 import com.lowdragmc.lowdraglib.side.fluid.IFluidTransfer;
-import net.fabricmc.fabric.mixin.transfer.BucketItemAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -75,8 +74,8 @@ public class BucketPickupTransfer implements IFluidTransfer {
             if (!fluidState.isEmpty() && resource.getFluid() == fluidState.getType()) {
                 if (!simulate) {
                     ItemStack itemStack = bucketPickupHandler.pickupBlock(world, blockPos, world.getBlockState(blockPos));
-                    if (itemStack != ItemStack.EMPTY && itemStack.getItem() instanceof BucketItemAccessor bucket) {
-                        FluidStack extracted = FluidStack.create(bucket.fabric_getFluid(), FluidHelper.getBucket());
+                    if (!itemStack.isEmpty()) {
+                        FluidStack extracted = FluidStack.create(fluidState.getType(), FluidHelper.getBucket());
                         if (!resource.isFluidEqual(extracted)) {
                             return FluidStack.empty();
                         }
