@@ -121,4 +121,12 @@ public class Shaders {
 			throw new RuntimeException(e);
 		}
     }
+
+    public static boolean supportComputeShader() {
+        return false;
+    }
+
+    public static boolean supportSSBO() {
+        return false;
+    }
 }

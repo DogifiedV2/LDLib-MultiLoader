@@ -102,3 +102,9 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Added `WidgetGroup#setDynamicSized`, layout setters, and vertical/horizontal layout recomputation for the FX object tree.
 - Added `TextTextureWidget` adapted to the 1.18 PoseStack/Component API.
 - Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
+
+## Bridge slice 6 - shader capability flags
+
+- Added `Shaders.supportComputeShader()` and `Shaders.supportSSBO()` compatibility flags for Photon 1.20 trail smoothing checks.
+- Both return `false` on the 1.18 bridge; Photon keeps the CPU smoothing path when 1.20 compute shader support is unavailable.
+- Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
