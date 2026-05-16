@@ -6,6 +6,7 @@ import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.IConfigurableWidget;
 import com.lowdragmc.lowdraglib.gui.editor.runtime.AnnotationDetector;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ToolPanel;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture;
 import com.lowdragmc.lowdraglib.gui.texture.WidgetTexture;
 import com.lowdragmc.lowdraglib.gui.widget.DraggableScrollableWidgetGroup;
@@ -58,7 +59,8 @@ public class WidgetToolBox extends DraggableScrollableWidgetGroup {
     public WidgetToolBox(String groupName, Size size) {
         super(0, 0, size.width, size.height);
         int yOffset = 3;
-        setYScrollBarWidth(4).setYBarStyle(null, ColorPattern.T_WHITE.rectTexture().setRadius(2).transform(-0.5f, 0));
+        setBackground(ColorPattern.T_SEAL_BLACK.rectTexture());
+        setYScrollBarWidth(4).setYBarStyle(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.rectTexture().setRadius(2).transform(-0.5f, 0));
         for (AnnotationDetector.Wrapper<LDLRegister, IConfigurableWidget> wrapper : AnnotationDetector.REGISTER_WIDGETS) {
             String group = wrapper.annotation().group().isEmpty() ? "widget.basic" : wrapper.annotation().group();
             if (group.equals(groupName)) {
@@ -66,9 +68,11 @@ public class WidgetToolBox extends DraggableScrollableWidgetGroup {
                 widget.initTemplate();
                 widget.widget().setSelfPosition(new Position(0, 0));
                 SelectableWidgetGroup selectableWidgetGroup = new SelectableWidgetGroup(0, yOffset, size.width - 2, 50 + 14);
+                selectableWidgetGroup.setBackground(new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture().setRadius(3), ColorPattern.DARK_GRAY.borderTexture(1).setRadius(3)));
+                selectableWidgetGroup.setHoverTexture(ColorPattern.T_SEAL_BLACK.rectTexture().setRadius(3));
                 selectableWidgetGroup.addWidget(new ImageWidget((size.width - 2 - 45) / 2, 17, 45, 30, new WidgetTexture(widget.widget())));
                 selectableWidgetGroup.addWidget(new LabelWidget(3, 3, widget.getTranslateKey()));
-                selectableWidgetGroup.setSelectedTexture(ColorPattern.T_GRAY.rectTexture());
+                selectableWidgetGroup.setSelectedTexture(ColorPattern.GREEN.borderTexture(1).setRadius(3));
                 selectableWidgetGroup.setDraggingProvider(() -> {
                     final IConfigurableWidget configurableWidget = wrapper.creator().get();
                     configurableWidget.initTemplate();

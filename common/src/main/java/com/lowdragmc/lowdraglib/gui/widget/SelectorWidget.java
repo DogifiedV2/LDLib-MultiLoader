@@ -6,6 +6,7 @@ import com.lowdragmc.lowdraglib.gui.editor.configurator.ConfiguratorGroup;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.IConfigurableWidget;
 import com.lowdragmc.lowdraglib.gui.modular.ModularUIGuiContainer;
 import com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.utils.Position;
@@ -79,14 +80,18 @@ public class SelectorWidget extends WidgetGroup {
         popUp.setSize(new Size(getSize().width, height));
         popUp.setSelfPosition(showUp ? new Position(0, -height) : new Position(0, getSize().height));
         if (candidates.size() > maxCount) {
-            popUp.setYScrollBarWidth(4).setYBarStyle(null, new ColorRectTexture(-1));
+            popUp.setYScrollBarWidth(4).setYBarStyle(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.rectTexture().setRadius(2));
+        } else {
+            popUp.setYScrollBarWidth(0);
         }
         int y = 0;
         int width = candidates.size() > maxCount ? getSize().width -4 : getSize().width;
         for (String candidate : candidates) {
             SelectableWidgetGroup select = new SelectableWidgetGroup(0, y, width, 15);
+            select.setBackground(ColorPattern.PANEL_DARK.rectTexture());
+            select.setHoverTexture(ColorPattern.PANEL_HOVER.rectTexture());
             select.addWidget(new ImageWidget(0, 0, width, 15, new TextTexture(candidate, fontColor).setWidth(width).setType(TextTexture.TextType.ROLL)));
-            select.setSelectedTexture(-1, -1);
+            select.setSelectedTexture(new GuiTextureGroup(ColorPattern.T_GREEN.rectTexture(), ColorPattern.GREEN.borderTexture(1)));
             select.setOnSelected(s -> {
                 setValue(candidate);
                 if (onChanged != null) {

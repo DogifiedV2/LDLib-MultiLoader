@@ -5,6 +5,7 @@ import com.lowdragmc.lowdraglib.gui.editor.Icons;
 import com.lowdragmc.lowdraglib.gui.editor.data.resource.Resource;
 import com.lowdragmc.lowdraglib.gui.editor.ui.Editor;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ResourcePanel;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.util.TreeBuilder;
@@ -81,7 +82,9 @@ public class ResourceContainer<T, C extends Widget> extends WidgetGroup {
     public void initWidget() {
         Size size = getSize();
         container = new DraggableScrollableWidgetGroup(1, 2, size.width - 2, size.height - 2);
-        container.setYScrollBarWidth(4).setYBarStyle(null, ColorPattern.T_WHITE.rectTexture().setRadius(2));
+        container.setBackground(ColorPattern.T_SEAL_BLACK.rectTexture())
+                .setYScrollBarWidth(4)
+                .setYBarStyle(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.rectTexture().setRadius(2));
         addWidget(container);
         reBuild();
         super.initWidget();
@@ -98,12 +101,14 @@ public class ResourceContainer<T, C extends Widget> extends WidgetGroup {
             widgets.put(entry.getKey(), widget);
             Size size = widget.getSize();
             SelectableWidgetGroup selectableWidgetGroup = new SelectableWidgetGroup(0, 0, size.width, size.height + 14);
+            selectableWidgetGroup.setBackground(new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture().setRadius(3), ColorPattern.DARK_GRAY.borderTexture(1).setRadius(3)));
+            selectableWidgetGroup.setHoverTexture(ColorPattern.T_SEAL_BLACK.rectTexture().setRadius(3));
             selectableWidgetGroup.setDraggingProvider(draggingMapping == null ? entry::getValue : () -> draggingMapping.apply(entry.getKey()), (c, p) -> draggingRenderer == null ? new TextTexture(entry.getKey()) : draggingRenderer.apply(entry.getKey(), c, p));
             selectableWidgetGroup.addWidget(widget);
             selectableWidgetGroup.addWidget(new ImageWidget(0, size.height + 3, size.width, 10, new TextTexture(entry.getKey()).setWidth(size.width).setType(TextTexture.TextType.ROLL)));
             selectableWidgetGroup.setOnSelected(s -> selected = entry.getKey());
             selectableWidgetGroup.setOnUnSelected(s -> selected = null);
-            selectableWidgetGroup.setSelectedTexture(ColorPattern.T_GRAY.rectTexture());
+            selectableWidgetGroup.setSelectedTexture(ColorPattern.GREEN.borderTexture(1).setRadius(3));
             size = selectableWidgetGroup.getSize();
 
             if (size.width >= width - 5) {
