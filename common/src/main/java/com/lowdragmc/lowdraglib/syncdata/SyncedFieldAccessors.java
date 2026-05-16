@@ -25,6 +25,8 @@ public class SyncedFieldAccessors {
     public static final IAccessor RECIPE_ACCESSOR = new RecipeAccessor();
     public static final IAccessor POSITION_ACCESSOR = new PositionAccessor();
     public static final IAccessor VECTOR3_ACCESSOR = new Vector3Accessor();
+    public static final IAccessor JOML_VECTOR3F_ACCESSOR = new Vector3fAccessor();
+    public static final IAccessor JOML_QUATERNIONF_ACCESSOR = new QuaternionfAccessor();
     public static final IAccessor COMPONENT_ACCESSOR = new ComponentAccessor();
     public static final IAccessor SIZE_ACCESSOR = new SizeAccessor();
     public static final IAccessor GUI_TEXTURE_ACCESSOR = new IGuiTextureAccessor();

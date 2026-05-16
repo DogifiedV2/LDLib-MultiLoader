@@ -140,3 +140,15 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
   - `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1`
   - Photon refresh/compile against the republished artifact
   - Photon auto-open editor screenshot smoke (`/tmp/codex-screens/photon-after-floatview.png`)
+
+
+## Bridge slice 10 - JOML sync-data serialization
+
+- Backported and registered LDLib 1.20 JOML accessors needed by Photon 1.20 FX save/export:
+  - `Vector3fAccessor` for `org.joml.Vector3f`
+  - `QuaternionfAccessor` for `org.joml.Quaternionf`
+- This fixes `Failed to create ref of localPosition with type:org.joml.Vector3f` during Photon FX serialization.
+- Validation passed:
+  - LDLib `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1`
+  - Photon refresh/compile against the republished artifact
+  - Photon export/reload/spawn smoke exported and loaded `codex_smoke.fx` successfully.
