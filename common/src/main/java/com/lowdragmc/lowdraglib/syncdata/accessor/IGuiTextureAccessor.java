@@ -25,7 +25,7 @@ public class IGuiTextureAccessor extends CustomObjectAccessor<IGuiTexture>{
             tag = new CompoundTag();
             if (value instanceof UIResourceTexture uiResourceTexture) {
                 tag.putString("type", "ui_resource");
-                tag.putString("key", uiResourceTexture.key);
+                tag.putString("key", uiResourceTexture.key.map(k -> k, f -> f.getName()));
             } else {
                 tag.putString("type", "empty");
             }

@@ -3,10 +3,13 @@ package com.lowdragmc.lowdraglib.gui.texture;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.ConfiguratorGroup;
 import com.lowdragmc.lowdraglib.gui.editor.data.resource.Resource;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.datafixers.util.Either;
 import lombok.Getter;
 import lombok.Setter;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+
+import java.io.File;
 
 /**
  * @author KilaBash
@@ -32,13 +35,21 @@ public class UIResourceTexture implements IGuiTexture {
     @Setter
     private Resource<IGuiTexture> resource;
 
-    public final String key;
+    public final Either<String, File> key;
 
     public UIResourceTexture(String key) {
+        this(Either.left(key));
+    }
+
+    public UIResourceTexture(Either<String, File> key) {
         this.key = key;
     }
 
     public UIResourceTexture(Resource<IGuiTexture> resource, String key) {
+        this(resource, Either.left(key));
+    }
+
+    public UIResourceTexture(Resource<IGuiTexture> resource, Either<String, File> key) {
         this.resource = resource;
         this.key = key;
     }

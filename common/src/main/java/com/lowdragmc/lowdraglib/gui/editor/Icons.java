@@ -20,6 +20,8 @@ public class Icons {
     public static ResourceTexture DOWN = new ResourceTexture("ldlib:textures/gui/down.png");
     public static ResourceTexture RIGHT = new ResourceTexture("ldlib:textures/gui/right.png");
     public static ResourceTexture ROTATION = icon("rotation");
+    public static ResourceTexture GLOBAL = icon("global");
+    public static ResourceTexture LOCAL = icon("local");
     public static ResourceTexture REPLAY = icon("replay");
     public static ResourceTexture PLAY_PAUSE = icon("play_pause");
     public static ResourceTexture RESOURCE = icon("resource");

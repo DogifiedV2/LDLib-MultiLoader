@@ -15,6 +15,8 @@ import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
 import com.lowdragmc.lowdraglib.utils.ColorUtils;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.Tag;
+import com.mojang.datafixers.util.Either;
+import java.io.File;
 import javax.annotation.Nullable;
 
 import static com.lowdragmc.lowdraglib.gui.editor.data.resource.ColorsResource.RESOURCE_NAME;
@@ -57,7 +59,7 @@ public class ColorsResource extends Resource<Integer> {
         return container;
     }
 
-    private void openTextureConfigurator(ResourceContainer<Integer, ImageWidget> container, String key) {
+    private void openTextureConfigurator(ResourceContainer<Integer, ImageWidget> container, Either<String, File> key) {
         container.getPanel().getEditor().getConfigPanel().openConfigurator(ConfigPanel.Tab.RESOURCE, new IConfigurable() {
             @Override
             public void buildConfigurator(ConfiguratorGroup father) {

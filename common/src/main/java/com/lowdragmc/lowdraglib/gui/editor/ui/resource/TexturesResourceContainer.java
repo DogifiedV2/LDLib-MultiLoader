@@ -11,8 +11,10 @@ import com.lowdragmc.lowdraglib.gui.editor.ui.ConfigPanel;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ResourcePanel;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.UIResourceTexture;
-import com.lowdragmc.lowdraglib.gui.util.TreeBuilder;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
+import com.mojang.datafixers.util.Either;
+
+import java.io.File;
 
 /**
  * @author KilaBash
@@ -25,11 +27,23 @@ public class TexturesResourceContainer extends ResourceContainer<IGuiTexture, Im
         setWidgetSupplier(k -> new ImageWidget(0, 0, 30, 30, getResource().getResource(k)));
         setDragging(key -> new UIResourceTexture(resource, key), o -> o);
         setOnEdit(key -> openTextureConfigurator(key, getResource().getResource(key)));
-        setOnRemove(key -> !key.equals("empty"));
+        setCanEdit(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setCanGlobalChange(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setCanRemove(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setOnMenu((selected, m) -> m.branch(Icons.ADD_FILE, "ldlib.gui.editor.menu.add_resource", menu -> {
+            for (AnnotationDetector.Wrapper<LDLRegister, IGuiTexture> wrapper : AnnotationDetector.REGISTER_TEXTURES) {
+                IGuiTexture icon = wrapper.creator().get();
+                String name = "ldlib.gui.editor.register.texture." + wrapper.annotation().name();
+                menu.leaf(icon, name, () -> {
+                    resource.addBuiltinResource(genNewFileName(), wrapper.creator().get());
+                    reBuild();
+                });
+            }
+        }));
     }
 
-    private void openTextureConfigurator(String key, IGuiTexture current) {
-        if (key.equals("empty")) return;
+    private void openTextureConfigurator(Either<String, File> key, IGuiTexture current) {
+        if (resource.getResourceName(key).equals("empty")) return;
         getPanel().getEditor().getConfigPanel().openConfigurator(ConfigPanel.Tab.RESOURCE, new IConfigurable() {
             @Override
             public void buildConfigurator(ConfiguratorGroup father) {
@@ -65,24 +79,4 @@ public class TexturesResourceContainer extends ResourceContainer<IGuiTexture, Im
         });
     }
 
-    @Override
-    protected TreeBuilder.Menu getMenu() {
-        return TreeBuilder.Menu.start()
-                .leaf(Icons.EDIT_FILE, "ldlib.gui.editor.menu.edit", this::editResource)
-                .leaf("ldlib.gui.editor.menu.rename", this::renameResource)
-                .crossLine()
-                .leaf(Icons.COPY, "ldlib.gui.editor.menu.copy", this::copy)
-                .leaf(Icons.PASTE, "ldlib.gui.editor.menu.paste", this::paste)
-                .branch(Icons.ADD_FILE, "ldlib.gui.editor.menu.add_resource", menu -> {
-                    for (AnnotationDetector.Wrapper<LDLRegister, IGuiTexture> wrapper : AnnotationDetector.REGISTER_TEXTURES) {
-                        IGuiTexture icon = wrapper.creator().get();
-                        String name = "ldlib.gui.editor.register.texture." + wrapper.annotation().name();
-                        menu.leaf(icon, name, () -> {
-                            resource.addResource(genNewFileName(), wrapper.creator().get());
-                            reBuild();
-                        });
-                    }
-                })
-                .leaf(Icons.REMOVE_FILE, "ldlib.gui.editor.menu.remove", this::removeSelectedResource);
-    }
 }

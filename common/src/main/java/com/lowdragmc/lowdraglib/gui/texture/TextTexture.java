@@ -35,6 +35,13 @@ public class TextTexture extends TransformTexture{
     @NumberColor
     public int backgroundColor;
 
+    @Configurable
+    public IGuiTexture backgroundTexture;
+
+    @Configurable
+    @NumberRange(range = {Integer.MIN_VALUE, Integer.MAX_VALUE})
+    public int inflateBackgroundX = 0, inflateBackgroundY = 0;
+
     @Configurable(tips = "ldlib.gui.editor.tips.image_text_width")
     @NumberRange(range = {1, Integer.MAX_VALUE})
     public int width;
@@ -130,6 +137,23 @@ public class TextTexture extends TransformTexture{
                 texts = Collections.singletonList(text);
             }
         }
+        return this;
+    }
+
+    public TextTexture setInflateBackgroundY(int inflateBackground) {
+        this.inflateBackgroundX = inflateBackground;
+        this.inflateBackgroundY = inflateBackground;
+        return this;
+    }
+
+    public TextTexture setInflateBackgroundY(int inflateBackgroundX, int inflateBackgroundY) {
+        this.inflateBackgroundX = inflateBackgroundX;
+        this.inflateBackgroundY = inflateBackgroundY;
+        return this;
+    }
+
+    public TextTexture setBackgroundTexture(IGuiTexture backgroundTexture) {
+        this.backgroundTexture = backgroundTexture;
         return this;
     }
 
@@ -256,6 +280,7 @@ public class TextTexture extends TransformTexture{
     public enum TextType{
         NORMAL,
         HIDE,
+        POP_OUT,
         ROLL,
         ROLL_ALWAYS,
         LEFT,

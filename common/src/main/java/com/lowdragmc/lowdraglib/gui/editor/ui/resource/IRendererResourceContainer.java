@@ -10,12 +10,10 @@ import com.lowdragmc.lowdraglib.gui.editor.runtime.AnnotationDetector;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ConfigPanel;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ResourcePanel;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
-import com.lowdragmc.lowdraglib.gui.util.TreeBuilder;
 import com.lowdragmc.lowdraglib.gui.widget.SceneWidget;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.utils.BlockInfo;
 import com.lowdragmc.lowdraglib.utils.TrackedDummyWorld;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
 import java.util.Collections;
@@ -26,7 +24,8 @@ public class IRendererResourceContainer extends ResourceContainer<IRenderer, Wid
     public IRendererResourceContainer(Resource<IRenderer> resource, ResourcePanel panel) {
         super(resource, panel);
         setWidgetSupplier(k -> createPreview(getResource().getResource(k)));
-        setDragging(key -> getResource().getResource(key), (k, o, p) -> new TextTexture(k));
+        setDragging(key -> getResource().getResource(key),
+                (k, o, p) -> new TextTexture(resource.getResourceName(k)));
         setOnEdit(key -> {
             if (getResource().getResource(key) instanceof IConfigurable configurable) {
                 getPanel().getEditor().getConfigPanel().openConfigurator(ConfigPanel.Tab.RESOURCE, configurable);
@@ -34,6 +33,19 @@ public class IRendererResourceContainer extends ResourceContainer<IRenderer, Wid
                 getPanel().getEditor().getConfigPanel().clearAllConfigurators(ConfigPanel.Tab.RESOURCE);
             }
         });
+        setCanEdit(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setCanGlobalChange(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setCanRemove(key -> key.left().isEmpty() || !resource.getResourceName(key).equals("empty"));
+        setOnMenu((selected, m) -> m.branch(Icons.ADD_FILE, "ldlib.gui.editor.menu.add_renderer", menu -> {
+            for (var entry : AnnotationDetector.REGISTER_RENDERERS.entrySet()) {
+                menu.leaf("ldlib.renderer.%s".formatted(entry.getKey()), () -> {
+                    var renderer = entry.getValue().creator().get();
+                    renderer.initRenderer();
+                    resource.addBuiltinResource(genNewFileName(), renderer);
+                    reBuild();
+                });
+            }
+        }));
     }
 
     protected SceneWidget createPreview(IRenderer renderer) {
@@ -56,25 +68,4 @@ public class IRendererResourceContainer extends ResourceContainer<IRenderer, Wid
         return sceneWidget;
     }
 
-    @Override
-    protected TreeBuilder.Menu getMenu() {
-        return TreeBuilder.Menu.start()
-                .leaf(Icons.EDIT_FILE, "ldlib.gui.editor.menu.edit", this::editResource)
-                .leaf("ldlib.gui.editor.menu.rename", this::renameResource)
-                .crossLine()
-                .leaf(Icons.COPY, "ldlib.gui.editor.menu.copy", this::copy)
-                .leaf(Icons.PASTE, "ldlib.gui.editor.menu.paste", this::paste)
-                .branch(Icons.ADD_FILE, "ldlib.gui.editor.menu.add_renderer", menu -> {
-                    for (var entry : AnnotationDetector.REGISTER_RENDERERS.entrySet()) {
-                        menu.leaf("ldlib.renderer.%s".formatted(entry.getKey()), () -> {
-                            var renderer = entry.getValue().creator().get();
-                            renderer.initRenderer();
-                            resource.addResource(genNewFileName(), renderer);
-                            reBuild();
-                        });
-                    }
-                })
-                .leaf(Icons.REMOVE_FILE, "ldlib.gui.editor.menu.remove", this::removeSelectedResource)
-                .leaf(Icons.ROTATION, "ldlib.gui.editor.menu.reload_resource", () -> Minecraft.getInstance().reloadResourcePacks());
-    }
 }

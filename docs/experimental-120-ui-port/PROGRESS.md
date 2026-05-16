@@ -86,3 +86,11 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 
 - Added minimal `ShaderSSBO` bridge class required by Photon 1.20 trail particles.
 - Validation: `:ldlib-forge:compileJava publishToMavenLocal` passed.
+
+## Bridge slice 4 - 1.20 resource panel/static resource API
+
+- Backported the LDLib 1.20 `Resource` static/builtin resource model with `Either<String, File>` keys while keeping 1.18 string overloads for older LDLib callers.
+- Added `StaticResource` loading/saving support and updated resource containers to the 1.20 key/menu/edit/remove model.
+- Updated texture/color/renderer/entry resource containers and UI resource texture serialization for the mixed 1.18/1.20 bridge.
+- Added missing resource UI affordances used by Photon 1.20: local/global icons and text texture background helper methods.
+- Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
