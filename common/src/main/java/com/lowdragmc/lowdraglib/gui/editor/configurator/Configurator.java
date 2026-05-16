@@ -1,6 +1,7 @@
 package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
+import com.lowdragmc.lowdraglib.gui.editor.IConfiguratorContainer;
 import com.lowdragmc.lowdraglib.gui.editor.Icons;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ConfigPanel;
 import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
@@ -13,12 +14,19 @@ import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
 /**
  * @author KilaBash
  * @date 2022/12/1
  * @implNote Configurator
  */
 public class Configurator extends WidgetGroup {
+    @Getter
+    @Nullable
+    protected IConfiguratorContainer configuratorContainer;
     @Getter
     protected ConfigPanel configPanel;
     @Getter
@@ -31,6 +39,8 @@ public class Configurator extends WidgetGroup {
     @Getter
     @Nullable
     protected LabelWidget nameWidget;
+    @Getter
+    protected final List<Consumer<Configurator>> listeners = new ArrayList<>();
 
     public Configurator(String name) {
         super(0, 0, 200, 15);
@@ -48,14 +58,23 @@ public class Configurator extends WidgetGroup {
         this("");
     }
 
+    public void setConfiguratorContainer(@Nullable IConfiguratorContainer configuratorContainer) {
+        this.configuratorContainer = configuratorContainer;
+    }
+
     public void setConfigPanel(ConfigPanel configPanel, ConfigPanel.Tab tab) {
         this.configPanel = configPanel;
         this.tab = tab;
+        setConfiguratorContainer(() -> {
+            if (configPanel != null) {
+                configPanel.computeLayout(tab);
+            }
+        });
     }
 
     public void computeLayout() {
-        if (configPanel != null) {
-            configPanel.computeLayout(tab);
+        if (configuratorContainer != null) {
+            configuratorContainer.computeLayout();
         }
     }
 
@@ -79,6 +98,24 @@ public class Configurator extends WidgetGroup {
         setHoverTexture(ColorPattern.T_SEAL_BLACK.rectTexture().setRadius(3));
         if (tips.length > 0) {
             this.addWidget(new ImageWidget(width - 12, 2, 9, 9, Icons.HELP).setHoverTooltips(tips));
+        }
+    }
+
+    /**
+     * Add a change listener to this configurator.
+     */
+    public void addListener(Consumer<Configurator> listener) {
+        listeners.add(listener);
+    }
+
+    public final void notifyChanges() {
+        notifyChanges(this);
+    }
+
+    public void notifyChanges(Configurator source) {
+        listeners.forEach(listener -> listener.accept(source));
+        if (parent instanceof Configurator configurator) {
+            configurator.notifyChanges(source);
         }
     }
 

@@ -52,7 +52,7 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - [x] Minimal progress doc created.
 - [x] 1.20 source worktree created/read.
 - [x] Photon-required LDLib API inventory completed.
-- [ ] First LDLib editor/UI support slice ported.
+- [x] First LDLib editor/UI support slice ported.
 - [x] Experimental artifact published to Maven local.
 - [x] Photon resolves experimental artifact.
 
@@ -63,3 +63,12 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - `publishToMavenLocal` succeeded on 2026-05-16.
 - Photon dependency insight confirmed `com.lowdragmc.ldlib:ldlib-forge-1.18.2:1.0.26-120port.1` is resolved by the experimental Photon branch.
 - Photon-required LDLib gap inventory is recorded in Photon `docs/experimental-120-port/INVENTORY.md`.
+
+## Bridge slice 1 - configurator/layout API
+
+- Added `IConfiguratorContainer` bridge API.
+- Added `ConfiguratorSelectorConfigurator` adapted from LDLib 1.20 to the 1.18 PoseStack widget stack.
+- Added `gui.widget.layout.Layout` and `Align` enums required by Photon 1.20 object-list UI.
+- Added `SelectorWidget#setCandidatesSupplier` and dynamic candidate sync support.
+- Added configurator change listener/container support needed by the 1.20 selector configurator while preserving existing 1.18 visible-control styling.
+- Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal` passed; Photon `:photon-forge:compileJava` still passes against the experimental artifact.

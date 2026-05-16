@@ -1,6 +1,7 @@
 package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
+import com.lowdragmc.lowdraglib.gui.editor.IConfiguratorContainer;
 import com.lowdragmc.lowdraglib.gui.editor.Icons;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ConfigPanel;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
@@ -40,6 +41,14 @@ public class ConfiguratorGroup extends Configurator {
     public ConfiguratorGroup(String name, boolean isCollapse) {
         super(name);
         this.isCollapse = isCollapse;
+    }
+
+    @Override
+    public void setConfiguratorContainer(IConfiguratorContainer configuratorContainer) {
+        super.setConfiguratorContainer(configuratorContainer);
+        for (Configurator configurator : configurators) {
+            configurator.setConfiguratorContainer(configuratorContainer);
+        }
     }
 
     @Override
