@@ -55,6 +55,7 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - [x] First LDLib editor/UI support slice ported.
 - [x] Experimental artifact published to Maven local.
 - [x] Photon resolves experimental artifact.
+- [x] Photon Forge dev client launches against the experimental LDLib dev-shadow artifact.
 
 ## Latest notes
 
@@ -108,3 +109,11 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Added `Shaders.supportComputeShader()` and `Shaders.supportSSBO()` compatibility flags for Photon 1.20 trail smoothing checks.
 - Both return `false` on the 1.18 bridge; Photon keeps the CPU smoothing path when 1.20 compute shader support is unavailable.
 - Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
+
+
+## Bridge slice 7 - Maven-local dev-shadow/runtime launch support
+
+- Published the LDLib Forge `dev-shadow` artifact as a Maven-local classifier under the existing experimental version `1.0.26-120port.1`.
+- Added JOML to LDLib Forge runtime library wiring because the 1.20 scene/object bridge exposes `org.joml.*` classes during Photon annotation scanning.
+- Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
+- Photon validation: `:photon-forge:dependencyInsight --dependency ldlib-forge --configuration modImplementation` resolved `com.lowdragmc.ldlib:ldlib-forge-1.18.2:1.0.26-120port.1`; `:photon-forge:compileJava` passed; `:photon-forge:runClient` reached the Minecraft client with no LDLib/JOML startup crash.
