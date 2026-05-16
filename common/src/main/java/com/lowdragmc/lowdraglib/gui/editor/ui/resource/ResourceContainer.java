@@ -194,6 +194,7 @@ public class ResourceContainer<T, C extends Widget> extends WidgetGroup {
             selectableWidgetGroup.setOnSelected(s -> selected = key);
             selectableWidgetGroup.setOnUnSelected(s -> selected = null);
             selectableWidgetGroup.setSelectedTexture(ColorPattern.T_GRAY.rectTexture());
+            selectableWidgetGroup.setOverlayUnderWidgets(true);
             size = selectableWidgetGroup.getSize();
 
             if (size.width >= width - 5) {

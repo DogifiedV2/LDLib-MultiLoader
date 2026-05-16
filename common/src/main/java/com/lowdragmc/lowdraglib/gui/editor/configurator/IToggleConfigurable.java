@@ -51,10 +51,11 @@ public interface IToggleConfigurable extends IConfigurable {
             }
         })
                 .setPressed(isEnable())
-                .setTexture(new GuiTextureGroup(new ColorRectTexture(0xff2f3439).setRadius(2), new ColorBorderTexture(-1, ColorPattern.LIGHT_GRAY.color).setRadius(2)),
-                        new GuiTextureGroup(new ColorRectTexture(0xff2f3439).setRadius(2), new ColorBorderTexture(-1, ColorPattern.LIGHT_GRAY.color).setRadius(2),
+                .setTexture(new GuiTextureGroup(new ColorRectTexture(0xff2f3439).setRadius(2), new ColorBorderTexture(1, ColorPattern.LIGHT_GRAY.color).setRadius(2)),
+                        new GuiTextureGroup(new ColorRectTexture(0xff2f3439).setRadius(2), new ColorBorderTexture(1, ColorPattern.LIGHT_GRAY.color).setRadius(2),
                                 new ColorRectTexture(ColorPattern.LIGHT_GRAY.color).setRadius(1).scale(0.58f)))
-                .setHoverTexture(new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(-1, ColorPattern.WHITE.color).setRadius(2)))
+                .setHoverTexture(new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(1, ColorPattern.WHITE.color).setRadius(2)))
+                .setCheckboxStyle(true)
                 .setHoverTooltips("ldlib.gui.editor.toggle_configurable.tooltip"));
     }
 

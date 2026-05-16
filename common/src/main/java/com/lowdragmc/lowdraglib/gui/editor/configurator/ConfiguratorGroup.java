@@ -8,7 +8,6 @@ import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.util.ClickData;
 import com.lowdragmc.lowdraglib.gui.util.DrawerHelper;
 import com.lowdragmc.lowdraglib.gui.widget.ButtonWidget;
-import com.lowdragmc.lowdraglib.gui.widget.SwitchWidget;
 import com.lowdragmc.lowdraglib.utils.Position;
 import com.lowdragmc.lowdraglib.utils.Size;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -131,11 +130,6 @@ public class ConfiguratorGroup extends Configurator {
     public void init(int width) {
         super.init(width);
         this.addWidget(new ButtonWidget(0, 0, leftWidth + 9, 15, IGuiTexture.EMPTY, this::clickName));
-        for (var widget : widgets) {
-            if (widget instanceof SwitchWidget switchWidget) {
-                switchWidget.setSelfPosition(new Position(Math.max(3, width - rightWidth - 16), 1));
-            }
-        }
         for (Configurator configurator : configurators) {
             configurator.init(Math.max(0, width - 5));
         }
@@ -144,7 +138,6 @@ public class ConfiguratorGroup extends Configurator {
     @Override
     @Environment(EnvType.CLIENT)
     public void drawInBackground(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTicks) {
-        super.drawInBackground(poseStack, mouseX, mouseY, partialTicks);
         Position pos = getPosition();
         Size size = getSize();
         if (isCollapse) {
@@ -155,5 +148,6 @@ public class ConfiguratorGroup extends Configurator {
                 DrawerHelper.drawSolidRect(poseStack, pos.x + 2, pos.y + 17, 1, size.height - 19, ColorPattern.T_WHITE.color);
             }
         }
+        super.drawInBackground(poseStack, mouseX, mouseY, partialTicks);
     }
 }

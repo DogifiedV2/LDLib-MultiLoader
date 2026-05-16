@@ -165,6 +165,7 @@ public class TextTexture extends TransformTexture{
     @Environment(EnvType.CLIENT)
     @Override
     protected void drawInternal(PoseStack stack, int mouseX, int mouseY, float x, float y, int width, int height) {
+        updateTick();
         if (backgroundColor != 0) {
             DrawerHelper.drawSolidRect(stack, (int) x, (int) y, width, height, backgroundColor);
         }

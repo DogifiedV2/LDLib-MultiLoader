@@ -43,14 +43,14 @@ public class BooleanConfigurator extends ValueConfigurator<Boolean>{
     @Override
     public void init(int width) {
         super.init(width);
-        int toggleX = Math.max(3, width - rightWidth - 16);
-        addWidget(switchWidget = new SwitchWidget(toggleX, 1, 12, 12, (cd, pressed) -> setValueFromUi(pressed)));
+        addWidget(switchWidget = new SwitchWidget(leftWidth, 1, 12, 12, (cd, pressed) -> setValueFromUi(pressed)));
         switchWidget.setPressed(value);
         switchWidget.setTexture(
-                new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(-1, ColorPattern.WHITE.color).setRadius(2)),
-                new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(-1, ColorPattern.WHITE.color).setRadius(2),
+                new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(1, ColorPattern.WHITE.color).setRadius(2)),
+                new GuiTextureGroup(new ColorRectTexture(0xff3c4146).setRadius(2), new ColorBorderTexture(1, ColorPattern.WHITE.color).setRadius(2),
                         new ColorRectTexture(ColorPattern.LIGHT_GRAY.color).setRadius(1).scale(0.58f)))
-                .setHoverTexture(new GuiTextureGroup(new ColorRectTexture(0xff666666).setRadius(2), new ColorBorderTexture(-1, ColorPattern.WHITE.color).setRadius(2)));
+                .setHoverTexture(new GuiTextureGroup(new ColorRectTexture(0xff666666).setRadius(2), new ColorBorderTexture(1, ColorPattern.WHITE.color).setRadius(2)))
+                .setCheckboxStyle(true);
     }
 
     @Override

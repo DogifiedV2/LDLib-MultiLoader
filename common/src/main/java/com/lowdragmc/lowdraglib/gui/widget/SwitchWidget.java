@@ -6,6 +6,7 @@ import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.IConfigurableWidget;
 import com.lowdragmc.lowdraglib.gui.texture.*;
 import com.lowdragmc.lowdraglib.gui.util.ClickData;
+import com.lowdragmc.lowdraglib.gui.util.DrawerHelper;
 import com.lowdragmc.lowdraglib.utils.Position;
 import com.lowdragmc.lowdraglib.utils.Size;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,6 +33,7 @@ public class SwitchWidget extends Widget implements IConfigurableWidget {
 
     @Configurable(name = "ldlib.gui.editor.name.isPressed")
     protected boolean isPressed;
+    protected boolean checkboxStyle;
 
     protected BiConsumer<ClickData, Boolean> onPressCallback;
     protected Supplier<Boolean> supplier;
@@ -78,6 +80,11 @@ public class SwitchWidget extends Widget implements IConfigurableWidget {
 
     public SwitchWidget setHoverBorderTexture(int border, int color) {
         this.hoverTexture = new ColorBorderTexture(border, color);
+        return this;
+    }
+
+    public SwitchWidget setCheckboxStyle(boolean checkboxStyle) {
+        this.checkboxStyle = checkboxStyle;
         return this;
     }
 
@@ -147,6 +154,13 @@ public class SwitchWidget extends Widget implements IConfigurableWidget {
         }
         if (isMouseOverElement(mouseX, mouseY) && hoverTexture != null) {
             hoverTexture.draw(matrixStack, mouseX, mouseY, position.x, position.y, size.width, size.height);
+        }
+        if (checkboxStyle) {
+            DrawerHelper.drawSolidRect(matrixStack, position.x, position.y, size.width, size.height, 0xff3c4146);
+            DrawerHelper.drawBorder(matrixStack, position.x, position.y, size.width, size.height, 0xffffffff, 1);
+            if (isPressed) {
+                DrawerHelper.drawSolidRect(matrixStack, position.x + 3, position.y + 3, size.width - 6, size.height - 6, 0xffa7a7a7);
+            }
         }
         drawOverlay(matrixStack, mouseX, mouseY, partialTicks);
     }
