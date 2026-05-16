@@ -51,7 +51,7 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - [x] Experimental branch created.
 - [x] Minimal progress doc created.
 - [x] 1.20 source worktree created/read.
-- [ ] Photon-required LDLib API inventory completed.
+- [x] Photon-required LDLib API inventory completed.
 - [ ] First LDLib editor/UI support slice ported.
 - [x] Experimental artifact published to Maven local.
 - [x] Photon resolves experimental artifact.
@@ -62,3 +62,4 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Changed local experimental LDLib version to `1.0.26-120port.1`.
 - `publishToMavenLocal` succeeded on 2026-05-16.
 - Photon dependency insight confirmed `com.lowdragmc.ldlib:ldlib-forge-1.18.2:1.0.26-120port.1` is resolved by the experimental Photon branch.
+- Photon-required LDLib gap inventory is recorded in Photon `docs/experimental-120-port/INVENTORY.md`.
