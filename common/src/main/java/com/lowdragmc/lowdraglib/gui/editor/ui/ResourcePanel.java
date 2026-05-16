@@ -132,7 +132,7 @@ public class ResourcePanel extends WidgetGroup {
             var width = Math.min(maxWidth, Minecraft.getInstance().font.width(LocalizationUtils.format(resource.name())) + 8);
             tabContainer.addTab(
                     new TabButton(offset, -15, width, 15).setTexture(
-                            new TextTexture(resource.name()).setType(TextTexture.TextType.ROLL).setWidth(width),
+                            new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture(), new TextTexture(resource.name()).setType(TextTexture.TextType.ROLL).setWidth(width)),
                             new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture(), new TextTexture(resource.name(), ColorPattern.T_GREEN.color).setType(TextTexture.TextType.ROLL).setWidth(width))
                     ),
                     resource.createContainer(this)

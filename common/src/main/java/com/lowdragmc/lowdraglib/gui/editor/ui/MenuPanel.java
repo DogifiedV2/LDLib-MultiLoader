@@ -5,6 +5,7 @@ import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
 import com.lowdragmc.lowdraglib.gui.editor.runtime.AnnotationDetector;
 import com.lowdragmc.lowdraglib.gui.editor.ui.menu.MenuTab;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -38,7 +39,7 @@ public class MenuPanel extends WidgetGroup {
 
     @Override
     public void initWidget() {
-        this.setBackground(ColorPattern.RED.rectTexture());
+        this.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture(), ColorPattern.DARK_GRAY.borderTexture(1)));
         this.addWidget(new ImageWidget(2, 2, 12, 12, new ResourceTexture()));
         if (isRemote()) {
             initTabs();

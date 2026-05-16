@@ -3,6 +3,7 @@ package com.lowdragmc.lowdraglib.gui.editor.ui.menu;
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.editor.ILDLRegister;
 import com.lowdragmc.lowdraglib.gui.editor.ui.Editor;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.util.TreeBuilder;
 import com.lowdragmc.lowdraglib.gui.widget.ButtonWidget;
@@ -47,8 +48,10 @@ public abstract class MenuTab implements ILDLRegister {
     @Environment(EnvType.CLIENT)
     public Widget createTabWidget() {
         int width = Minecraft.getInstance().font.width(LocalizationUtils.format(getTranslateKey()));
-        var button = new ButtonWidget(0, 0, width + 6, 16, new TextTexture(getTranslateKey()), null)
-                .setHoverTexture(ColorPattern.T_WHITE.rectTexture(), new TextTexture(getTranslateKey()));
+        int buttonWidth = width + 8;
+        var button = new ButtonWidget(0, 0, buttonWidth, 16,
+                new GuiTextureGroup(ColorPattern.T_RED.rectTexture(), new TextTexture(getTranslateKey()).setWidth(buttonWidth).setDropShadow(false).setType(TextTexture.TextType.ROLL)), null)
+                .setHoverTexture(new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture(), new TextTexture(getTranslateKey()).setWidth(buttonWidth).setDropShadow(false).setType(TextTexture.TextType.ROLL)));
         button.setOnPressCallback(cd -> {
             var pos = button.getPosition();
             var view = createMenu();
