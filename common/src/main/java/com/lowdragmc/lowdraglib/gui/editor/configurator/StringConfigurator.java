@@ -1,6 +1,7 @@
 package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
 import com.lowdragmc.lowdraglib.gui.widget.TextFieldWidget;
 import lombok.Setter;
@@ -38,17 +39,18 @@ public class StringConfigurator extends ValueConfigurator<String>{
     public void init(int width) {
         super.init(width);
         ImageWidget image;
-        addWidget(image = new ImageWidget(leftWidth, 2, width - leftWidth - 3 - rightWidth, 10, ColorPattern.T_GRAY.rectTexture().setRadius(5)));
+        addWidget(image = new ImageWidget(leftWidth, 2, width - leftWidth - 3 - rightWidth, 10,
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), ColorPattern.GRAY.borderTexture(1).setRadius(5))));
         image.setDraggingConsumer(
                 o -> (!isResourceLocation && o instanceof Number) || o instanceof String || o instanceof ResourceLocation,
                 o -> image.setImage(ColorPattern.GREEN.rectTexture().setRadius(5)),
-                o -> image.setImage(ColorPattern.T_GRAY.rectTexture().setRadius(5)),
+                o -> image.setImage(new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), ColorPattern.GRAY.borderTexture(1).setRadius(5))),
                 o -> {
                     if ((!isResourceLocation && o instanceof Number) || o instanceof String || o instanceof ResourceLocation) {
                         onValueUpdate(o.toString());
                         updateValue();
                     }
-                    image.setImage(ColorPattern.T_GRAY.rectTexture().setRadius(5));
+                    image.setImage(new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), ColorPattern.GRAY.borderTexture(1).setRadius(5)));
                 });
         addWidget(textFieldWidget = new TextFieldWidget(leftWidth + 3, 2, width - leftWidth - 6 - rightWidth, 10, null, this::onStringUpdate));
         textFieldWidget.setClientSideWidget();

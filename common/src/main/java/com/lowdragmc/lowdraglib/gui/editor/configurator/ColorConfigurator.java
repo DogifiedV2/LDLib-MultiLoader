@@ -45,7 +45,7 @@ public class ColorConfigurator extends ValueConfigurator<Number> {
     }
 
     private IGuiTexture getCommonColor() {
-        return new ColorRectTexture(value.intValue()).setRadius(5).setRadius(5);
+        return new GuiTextureGroup(new ColorRectTexture(value.intValue()).setRadius(5).setRadius(5), ColorPattern.LIGHT_GRAY.borderTexture(1).setRadius(5));
     }
 
     @Override
@@ -96,9 +96,9 @@ public class ColorConfigurator extends ValueConfigurator<Number> {
                                     updateValue();
                                     image.setImage(getCommonColor());
                                 })
-                                .setColorSupplier(() -> value.intValue())
-                                .setColor(value.intValue()))
-                        .setBackground(new GuiTextureGroup(ColorPattern.BLACK.rectTexture(), ColorPattern.T_WHITE.borderTexture(-1)));
+                        .setColorSupplier(() -> value.intValue())
+                        .setColor(value.intValue()))
+                        .setBackground(new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(-1)));
             }
         }));
     }

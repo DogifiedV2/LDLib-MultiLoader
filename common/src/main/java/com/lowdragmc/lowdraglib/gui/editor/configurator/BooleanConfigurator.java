@@ -1,5 +1,6 @@
 package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
+import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.texture.ColorBorderTexture;
 import com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture;
 import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
@@ -33,11 +34,13 @@ public class BooleanConfigurator extends ValueConfigurator<Boolean>{
     @Override
     public void init(int width) {
         super.init(width);
-        addWidget(switchWidget = new SwitchWidget(leftWidth, 2, 10, 10, (cd, pressed) -> {
+        addWidget(switchWidget = new SwitchWidget(leftWidth, 2, 18, 10, (cd, pressed) -> {
             value = pressed;
             updateValue();
         }));
         switchWidget.setPressed(value);
-        switchWidget.setTexture(new ColorBorderTexture(-1, -1).setRadius(5), new GuiTextureGroup(new ColorBorderTexture(-1, -1).setRadius(5), new ColorRectTexture(-1).setRadius(5).scale(0.5f)));
+        switchWidget.setTexture(
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), new ColorBorderTexture(1, ColorPattern.LIGHT_GRAY.color).setRadius(5)),
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), new ColorBorderTexture(1, ColorPattern.GREEN.color).setRadius(5), new ColorRectTexture(ColorPattern.GREEN.color).setRadius(5).scale(0.45f)));
     }
 }

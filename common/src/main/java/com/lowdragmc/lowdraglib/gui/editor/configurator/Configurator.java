@@ -1,7 +1,9 @@
 package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
+import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.editor.Icons;
 import com.lowdragmc.lowdraglib.gui.editor.ui.ConfigPanel;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
 import com.lowdragmc.lowdraglib.gui.widget.LabelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -73,6 +75,8 @@ public class Configurator extends WidgetGroup {
     public void init(int width) {
         this.width = width;
         setSize(new Size(width, getSize().height));
+        setBackground(new GuiTextureGroup(ColorPattern.T_DARK_GRAY.rectTexture().setRadius(3), ColorPattern.DARK_GRAY.borderTexture(1).setRadius(3)));
+        setHoverTexture(ColorPattern.T_SEAL_BLACK.rectTexture().setRadius(3));
         if (tips.length > 0) {
             this.addWidget(new ImageWidget(width - 12, 2, 9, 9, Icons.HELP).setHoverTooltips(tips));
         }

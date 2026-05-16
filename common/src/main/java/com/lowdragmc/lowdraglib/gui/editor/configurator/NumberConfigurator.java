@@ -2,6 +2,7 @@ package com.lowdragmc.lowdraglib.gui.editor.configurator;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
 import com.lowdragmc.lowdraglib.gui.widget.TextFieldWidget;
@@ -63,7 +64,8 @@ public class NumberConfigurator extends ValueConfigurator<Number> {
     }
 
     private IGuiTexture getCommonColor() {
-        return colorBackground ? new ColorRectTexture(value.intValue()).setRadius(5).setRadius(5) : ColorPattern.T_GRAY.rectTexture().setRadius(5);
+        return colorBackground ? new ColorRectTexture(value.intValue()).setRadius(5).setRadius(5) :
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), ColorPattern.GRAY.borderTexture(1).setRadius(5));
     }
 
     @Override

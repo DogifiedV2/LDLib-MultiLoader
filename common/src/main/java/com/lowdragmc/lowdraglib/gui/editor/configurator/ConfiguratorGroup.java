@@ -129,6 +129,7 @@ public class ConfiguratorGroup extends Configurator {
     @Override
     @Environment(EnvType.CLIENT)
     public void drawInBackground(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTicks) {
+        super.drawInBackground(poseStack, mouseX, mouseY, partialTicks);
         Position pos = getPosition();
         Size size = getSize();
         if (isCollapse) {
@@ -139,6 +140,5 @@ public class ConfiguratorGroup extends Configurator {
                 DrawerHelper.drawSolidRect(poseStack, pos.x + 2, pos.y + 17, 1, size.height - 19, ColorPattern.T_WHITE.color);
             }
         }
-        super.drawInBackground(poseStack, mouseX, mouseY, partialTicks);
     }
 }
