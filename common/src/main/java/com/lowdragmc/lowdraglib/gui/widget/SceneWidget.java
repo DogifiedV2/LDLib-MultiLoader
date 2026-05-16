@@ -127,7 +127,7 @@ public class SceneWidget extends WidgetGroup {
         return this;
     }
 
-    private float camZoom() {
+    public float camZoom() {
         if (useOrtho) {
             return 0.1f;
         } else {
@@ -520,6 +520,10 @@ public class SceneWidget extends WidgetGroup {
         return this;
     }
 
+    public SceneWidget setCenter(org.joml.Vector3f center) {
+        return setCenter(new Vector3f(center.x, center.y, center.z));
+    }
+
     public SceneWidget setZoom(float zoom) {
         this.zoom = zoom;
         if (renderer != null) {
@@ -577,6 +581,10 @@ public class SceneWidget extends WidgetGroup {
 
     public float getZoom() {
         return zoom;
+    }
+
+    public float getRange() {
+        return range;
     }
 
     public BlockPosFace getClickPosFace() {

@@ -72,3 +72,12 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Added `SelectorWidget#setCandidatesSupplier` and dynamic candidate sync support.
 - Added configurator change listener/container support needed by the 1.20 selector configurator while preserving existing 1.18 visible-control styling.
 - Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal` passed; Photon `:photon-forge:compileJava` still passes against the experimental artifact.
+
+## Bridge slice 2 - scene object/runtime API
+
+- Added explicit JOML dependency for 1.20-style Photon/LDLib scene/runtime classes.
+- Added `Vector3fHelper`.
+- Added scene editor bridge API: `SceneEditorWidget`, `Ray`, `Transform`, `IScene`, `ISceneObject`, `ISceneInteractable`, `ISceneRendering`, `SceneObject`, and `BlockModelObject`.
+- Added 1.20 compatibility methods to 1.18 `SceneWidget`: public `camZoom()`, JOML `setCenter(...)` overload, and `getRange()`.
+- Transform gizmo rendering/manipulation is intentionally a minimal no-op bridge for now; Photon 1.20 `ParticleScenePanel` still provides basic selected-object dragging/cull box display.
+- Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal` passed; Photon `:photon-forge:compileJava --rerun-tasks` passed against the republished artifact.
