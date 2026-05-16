@@ -2,6 +2,7 @@ package com.lowdragmc.lowdraglib.gui.editor.ui;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
+import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.widget.TabButton;
 import com.lowdragmc.lowdraglib.gui.widget.TabContainer;
@@ -24,6 +25,7 @@ public class StringTabContainer extends TabContainer {
     protected Map<TabButton, TextTexture> tabTextures;
     protected Map<WidgetGroup, Runnable> onSelected;
     protected Map<WidgetGroup, Runnable> onDeselected;
+    protected java.util.List<WidgetGroup> tabGroups;
     public BiConsumer<WidgetGroup, WidgetGroup> onChanged;
 
     public StringTabContainer(Editor editor) {
@@ -32,9 +34,49 @@ public class StringTabContainer extends TabContainer {
         this.tabTextures = new HashMap<>();
         this.onSelected = new HashMap<>();
         this.onDeselected = new HashMap<>();
+        this.tabGroups = new java.util.ArrayList<>();
         super.setOnChanged(this::onTabChanged);
     }
 
+
+    public int getTabIndex() {
+        return focus == null ? -1 : tabGroups.indexOf(focus);
+    }
+
+    public int getTabIndex(WidgetGroup group) {
+        return tabGroups.indexOf(group);
+    }
+
+    public void switchTabIndex(int index) {
+        if (index >= 0 && index < tabGroups.size()) {
+            switchTag(tabGroups.get(index));
+        }
+    }
+
+    @Override
+    public void addTab(TabButton tabButton, WidgetGroup tabWidget) {
+        super.addTab(tabButton, tabWidget);
+        tabGroups.add(tabWidget);
+    }
+
+    @Override
+    public void removeTab(TabButton tabButton) {
+        var group = tabs.get(tabButton);
+        super.removeTab(tabButton);
+        tabGroups.remove(group);
+        onSelected.remove(group);
+        onDeselected.remove(group);
+        if (!tabs.isEmpty()) calculateTabSize();
+    }
+
+    @Override
+    public void clearAllWidgets() {
+        super.clearAllWidgets();
+        tabTextures.clear();
+        onSelected.clear();
+        onDeselected.clear();
+        tabGroups.clear();
+    }
 
     public TabContainer setOnChanged(BiConsumer<WidgetGroup, WidgetGroup> onChanged) {
         this.onChanged = onChanged;
@@ -49,7 +91,7 @@ public class StringTabContainer extends TabContainer {
         }
     }
 
-    public void addTab(String name, WidgetGroup group, @Nullable Runnable onSelected, @Nullable Runnable onDeselected) {
+    public void addTab(@Nullable IGuiTexture icon, String name, WidgetGroup group, @Nullable Runnable onSelected, @Nullable Runnable onDeselected, @Nullable Runnable onRemoved) {
         var nameTexture = new TextTexture(name).setType(TextTexture.TextType.ROLL);
         var tabButton = new TabButton(0, 0, 60, TAB_HEIGHT - 2)
                 .setTexture(
@@ -71,6 +113,10 @@ public class StringTabContainer extends TabContainer {
             onSelected.run();
         }
         calculateTabSize();
+    }
+
+    public void addTab(String name, WidgetGroup group, @Nullable Runnable onSelected, @Nullable Runnable onDeselected) {
+        this.addTab(null, name, group, onSelected, onDeselected, null);
     }
 
     public void addTab(String name, WidgetGroup group, Runnable onSelected) {

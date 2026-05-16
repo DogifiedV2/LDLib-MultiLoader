@@ -94,3 +94,11 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Updated texture/color/renderer/entry resource containers and UI resource texture serialization for the mixed 1.18/1.20 bridge.
 - Added missing resource UI affordances used by Photon 1.20: local/global icons and text texture background helper methods.
 - Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
+
+## Bridge slice 5 - 1.20 editor tab/text/layout helpers
+
+- Backported/minimally bridged 1.20 editor project serialization defaults in `IProject`.
+- Added tab removal/index helpers and the 1.20-style `StringTabContainer#addTab(icon, name, group, onSelected, onDeselected, onRemoved)` signature used by Photon 1.20 FX sub-panels.
+- Added `WidgetGroup#setDynamicSized`, layout setters, and vertical/horizontal layout recomputation for the FX object tree.
+- Added `TextTextureWidget` adapted to the 1.18 PoseStack/Component API.
+- Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.

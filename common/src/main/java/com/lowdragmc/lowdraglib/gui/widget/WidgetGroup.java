@@ -2,7 +2,9 @@ package com.lowdragmc.lowdraglib.gui.widget;
 
 import com.lowdragmc.lowdraglib.gui.animation.Transform;
 import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
+import com.lowdragmc.lowdraglib.gui.editor.annotation.ConfigSetter;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.*;
+import com.lowdragmc.lowdraglib.gui.widget.layout.Layout;
 import com.lowdragmc.lowdraglib.gui.ingredient.IGhostIngredientTarget;
 import com.lowdragmc.lowdraglib.gui.ingredient.IIngredientSlot;
 import com.lowdragmc.lowdraglib.gui.ingredient.Target;
@@ -38,7 +40,9 @@ public class WidgetGroup extends Widget implements IGhostIngredientTarget, IIngr
 
     public final List<Widget> widgets = new ArrayList<>();
     private final WidgetGroupUIAccess groupUIAccess = new WidgetGroupUIAccess();
-    private final boolean isDynamicSized;
+    private boolean isDynamicSized;
+    private Layout layout = Layout.NONE;
+    private int layoutPadding = 0;
     protected final List<Widget> waitToRemoved;
     protected final List<Widget> waitToAdded;
 
@@ -70,6 +74,29 @@ public class WidgetGroup extends Widget implements IGhostIngredientTarget, IIngr
         this.isDynamicSized = false;
         waitToRemoved = new ArrayList<>();
         waitToAdded = new ArrayList<>();
+    }
+
+    @ConfigSetter(field = "layout")
+    public void setLayout(Layout layout) {
+        if (layout == this.layout) return;
+        this.layout = layout;
+        recomputeLayout();
+        recomputeSize();
+    }
+
+    @ConfigSetter(field = "layoutPadding")
+    public void setLayoutPadding(int layoutPadding) {
+        if (layoutPadding == this.layoutPadding) return;
+        this.layoutPadding = layoutPadding;
+        recomputeLayout();
+        recomputeSize();
+    }
+
+    @ConfigSetter(field = "isDynamicSized")
+    public void setDynamicSized(boolean dynamicSized) {
+        if (dynamicSized == this.isDynamicSized) return;
+        this.isDynamicSized = dynamicSized;
+        recomputeSize();
     }
 
     @Override
@@ -196,6 +223,45 @@ public class WidgetGroup extends Widget implements IGhostIngredientTarget, IIngr
         }
     }
 
+    protected void recomputeLayout() {
+        if (layout == Layout.NONE) return;
+        var lastPosition = new Position(0, 0);
+        for (var widget : widgets) {
+            switch (layout) {
+                case VERTICAL_LEFT -> {
+                    lastPosition = lastPosition.addY(layoutPadding);
+                    widget.setSelfPosition(lastPosition);
+                    lastPosition = lastPosition.addY(widget.getSizeHeight());
+                }
+                case VERTICAL_CENTER -> {
+                    lastPosition = lastPosition.addY(layoutPadding);
+                    widget.setSelfPosition(lastPosition.addX((getSizeWidth() - widget.getSizeWidth()) / 2));
+                    lastPosition = lastPosition.addY(widget.getSizeHeight());
+                }
+                case VERTICAL_RIGHT -> {
+                    lastPosition = lastPosition.addY(layoutPadding);
+                    widget.setSelfPosition(lastPosition.addX(getSizeWidth() - widget.getSizeWidth()));
+                    lastPosition = lastPosition.addY(widget.getSizeHeight());
+                }
+                case HORIZONTAL_TOP -> {
+                    lastPosition = lastPosition.addX(layoutPadding);
+                    widget.setSelfPosition(lastPosition);
+                    lastPosition = lastPosition.addX(widget.getSizeWidth());
+                }
+                case HORIZONTAL_CENTER -> {
+                    lastPosition = lastPosition.addX(layoutPadding);
+                    widget.setSelfPosition(lastPosition.addY((getSizeHeight() - widget.getSizeHeight()) / 2));
+                    lastPosition = lastPosition.addX(widget.getSizeWidth());
+                }
+                case HORIZONTAL_BOTTOM -> {
+                    lastPosition = lastPosition.addX(layoutPadding);
+                    widget.setSelfPosition(lastPosition.addY(getSizeHeight() - widget.getSizeHeight()));
+                    lastPosition = lastPosition.addX(widget.getSizeWidth());
+                }
+            }
+        }
+    }
+
     protected boolean recomputeSize() {
         if (isDynamicSized) {
             Size currentSize = getSize();
@@ -275,6 +341,7 @@ public class WidgetGroup extends Widget implements IGhostIngredientTarget, IIngr
                 });
             }
         }
+        recomputeLayout();
         recomputeSize();
         return this;
     }
@@ -315,6 +382,7 @@ public class WidgetGroup extends Widget implements IGhostIngredientTarget, IIngr
         widget.setUiAccess(null);
         widget.setGui(null);
         widget.setParentPosition(Position.ORIGIN);
+        recomputeLayout();
         recomputeSize();
     }
 
