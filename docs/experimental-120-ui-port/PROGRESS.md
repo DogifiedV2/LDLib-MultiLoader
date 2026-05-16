@@ -81,3 +81,8 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Added 1.20 compatibility methods to 1.18 `SceneWidget`: public `camZoom()`, JOML `setCenter(...)` overload, and `getRange()`.
 - Transform gizmo rendering/manipulation is intentionally a minimal no-op bridge for now; Photon 1.20 `ParticleScenePanel` still provides basic selected-object dragging/cull box display.
 - Validation: `:ldlib-forge:compileJava` passed; `publishToMavenLocal` passed; Photon `:photon-forge:compileJava --rerun-tasks` passed against the republished artifact.
+
+## Bridge slice 3 - shader SSBO API
+
+- Added minimal `ShaderSSBO` bridge class required by Photon 1.20 trail particles.
+- Validation: `:ldlib-forge:compileJava publishToMavenLocal` passed.
