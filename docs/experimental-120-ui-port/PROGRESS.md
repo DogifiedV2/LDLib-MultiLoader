@@ -125,3 +125,18 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Restored the matching `Icons` constants for checkbox/radiobox/transform resources so later 1.20 UI pieces can reference them directly.
 - Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed on 2026-05-16.
 - Photon validation after republish: `:photon-forge:compileJava` passed; `:photon-forge:runClient` reached the client with no startup `Failed to load texture` / `FileNotFound` / error lines in `forge/run/logs/latest.log` before editor interaction.
+
+
+## Bridge slice 9 - visible controls and float panel styling
+
+- Restored visible 1.20-style editor controls in the 1.18 bridge:
+  - supplier-backed `TextTexture` values now update before drawing, fixing placeholder `A` labels in Photon editor panels.
+  - Boolean configurators and `IToggleConfigurable` controls now use visible checkbox-style switch rendering.
+  - `SwitchWidget` has an opt-in checkbox style for gray bordered off state and filled on state.
+  - Configurator row layout no longer pushes toggle controls out to an unusable far-right position.
+  - Resource/selection overlays render under their child widgets where needed so thumbnails and labels remain readable.
+- Matched the 1.20 `FloatViewWidget` panel palette more closely (`T_RED` title, black content, gray border), which improves the Photon Particle Information view background.
+- Validation passed:
+  - `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1`
+  - Photon refresh/compile against the republished artifact
+  - Photon auto-open editor screenshot smoke (`/tmp/codex-screens/photon-after-floatview.png`)
