@@ -38,7 +38,7 @@ public class MenuPanel extends WidgetGroup {
 
     @Override
     public void initWidget() {
-        this.setBackground(ColorPattern.T_RED.rectTexture());
+        this.setBackground(ColorPattern.RED.rectTexture());
         this.addWidget(new ImageWidget(2, 2, 12, 12, new ResourceTexture()));
         if (isRemote()) {
             initTabs();

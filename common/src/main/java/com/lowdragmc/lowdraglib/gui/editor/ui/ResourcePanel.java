@@ -62,10 +62,10 @@ public class ResourcePanel extends WidgetGroup {
     @Override
     public void initWidget() {
         Size size = getSize();
-        this.setBackground(ColorPattern.BLACK.rectTexture());
+        this.setBackground(new GuiTextureGroup(ColorPattern.PANEL.rectTexture(), ColorPattern.GRAY.borderTexture(1)));
         addWidget(buttonHide = new ButtonWidget((getSize().width - 30) / 2, -10, 30, 10, new GuiTextureGroup(
-                ColorPattern.BLACK.rectTexture(),
-                ColorPattern.T_GRAY.borderTexture(1),
+                ColorPattern.PANEL_DARK.rectTexture(),
+                ColorPattern.LIGHT_GRAY.borderTexture(1),
                 Icons.DOWN
         ), cd -> {
             if (isShow()) {
@@ -76,7 +76,7 @@ public class ResourcePanel extends WidgetGroup {
         }).setHoverBorderTexture(1, -1));
         addWidget(new LabelWidget(3, 3, "ldlib.gui.editor.group.resources"));
         addWidget(tabContainer = new TabContainer(0, 15, size.width, size.height - 14));
-        tabContainer.setBackground(ColorPattern.T_GRAY.borderTexture(-1));
+        tabContainer.setBackground(new GuiTextureGroup(ColorPattern.T_SEAL_BLACK.rectTexture(), ColorPattern.DARK_GRAY.borderTexture(1)));
         super.initWidget();
     }
 
@@ -89,7 +89,7 @@ public class ResourcePanel extends WidgetGroup {
                     .duration(500)
                     .onFinish(() -> {
                         addSelfPosition(0, HEIGHT);
-                        buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.UP);
+                        buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.UP);
                     }));
         }
     }
@@ -103,7 +103,7 @@ public class ResourcePanel extends WidgetGroup {
                     .duration(500)
                     .onFinish(() -> {
                         addSelfPosition(0, -HEIGHT);
-                        buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.DOWN);
+                        buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.DOWN);
                     }));
         }
     }
@@ -133,7 +133,7 @@ public class ResourcePanel extends WidgetGroup {
             tabContainer.addTab(
                     new TabButton(offset, -15, width, 15).setTexture(
                             new TextTexture(resource.name()).setType(TextTexture.TextType.ROLL).setWidth(width),
-                            new GuiTextureGroup(new TextTexture(resource.name(), ColorPattern.T_GREEN.color).setType(TextTexture.TextType.ROLL).setWidth(width), ColorPattern.T_GRAY.rectTexture())
+                            new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture(), new TextTexture(resource.name(), ColorPattern.T_GREEN.color).setType(TextTexture.TextType.ROLL).setWidth(width))
                     ),
                     resource.createContainer(this)
             );

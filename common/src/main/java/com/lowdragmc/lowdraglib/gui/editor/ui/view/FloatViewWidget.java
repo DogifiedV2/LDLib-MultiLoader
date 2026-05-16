@@ -41,7 +41,7 @@ public class FloatViewWidget extends WidgetGroup implements ILDLRegister {
     public void initWidget() {
         if (!isFixedView) {
             addWidget(title = new WidgetGroup(0, 0, getSize().width, 15));
-            title.setBackground(new GuiTextureGroup(ColorPattern.T_RED.rectTexture().setTopRadius(5f), ColorPattern.GRAY.borderTexture(-1).setTopRadius(5f)));
+            title.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture().setTopRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setTopRadius(5f)));
             title.addWidget(new ButtonWidget(2, 2, 11, 11, getIcon(), this::collapse)
                     .setHoverTexture(getHoverIcon()));
             title.addWidget(new ImageWidget(12, 2, title.getSize().width - 12, 11,
@@ -49,7 +49,7 @@ public class FloatViewWidget extends WidgetGroup implements ILDLRegister {
                             .setWidth(title.getSize().width - 12)
                             .setType(TextTexture.TextType.ROLL)));
             addWidget(content = new WidgetGroup(0, 15, getSize().width, getSize().height - 15));
-            content.setBackground(new GuiTextureGroup(ColorPattern.BLACK.rectTexture().setBottomRadius(5f), ColorPattern.GRAY.borderTexture(-1).setBottomRadius(5f)));
+            content.setBackground(new GuiTextureGroup(ColorPattern.PANEL.rectTexture().setBottomRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setBottomRadius(5f)));
         }
         super.initWidget();
     }
@@ -58,12 +58,12 @@ public class FloatViewWidget extends WidgetGroup implements ILDLRegister {
         isCollapse = !isCollapse;
         if (isCollapse) {
             title.setSize(new Size(15, 15));
-            title.setBackground(new GuiTextureGroup(ColorPattern.T_RED.rectTexture().setRadius(5f), ColorPattern.GRAY.borderTexture(-1).setRadius(5f)));
+            title.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture().setRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setRadius(5f)));
             content.setVisible(false);
             content.setActive(false);
         } else {
             title.setSize(new Size(getSize().width, 15));
-            title.setBackground(new GuiTextureGroup(ColorPattern.T_RED.rectTexture().setTopRadius(5f), ColorPattern.GRAY.borderTexture(-1).setTopRadius(5f)));
+            title.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture().setTopRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setTopRadius(5f)));
             content.setVisible(true);
             content.setActive(true);
         }

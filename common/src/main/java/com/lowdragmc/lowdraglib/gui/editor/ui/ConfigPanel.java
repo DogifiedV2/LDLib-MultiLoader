@@ -5,6 +5,7 @@ import com.lowdragmc.lowdraglib.gui.editor.Icons;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.Configurator;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.ConfiguratorGroup;
 import com.lowdragmc.lowdraglib.gui.editor.configurator.IConfigurable;
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
 import com.lowdragmc.lowdraglib.gui.widget.*;
@@ -63,8 +64,12 @@ public class ConfigPanel extends WidgetGroup {
         super(editor.getSize().getWidth() - WIDTH, 0, WIDTH, editor.getSize().height);
         setClientSideWidget();
         this.editor = editor;
-        addWidget(new ImageWidget(0, 10, WIDTH, 10, new TextTexture("ldlib.gui.editor.configurator").setWidth(202)));
-        addWidget(tabBackground = new ImageWidget(-20, 30, 20, 2 * 20, ColorPattern.T_BLACK.rectTexture().setLeftRadius(8)));
+        setBackground(new GuiTextureGroup(ColorPattern.PANEL.rectTexture(), ColorPattern.GRAY.borderTexture(1)));
+        addWidget(new ImageWidget(0, 0, WIDTH, 25,
+                new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.DARK_GRAY.borderTexture(1))));
+        addWidget(new ImageWidget(6, 8, WIDTH - 12, 10,
+                new TextTexture("ldlib.gui.editor.configurator").setWidth(WIDTH - 12)));
+        addWidget(tabBackground = new ImageWidget(-20, 30, 20, 2 * 20, ColorPattern.PANEL_DARK.rectTexture().setLeftRadius(8)));
         addWidget(tabContainer = new TabContainer(0, 0, WIDTH, editor.getSize().height));
         reloadTabs(tabs);
     }
@@ -82,10 +87,12 @@ public class ConfigPanel extends WidgetGroup {
         for (Tab tab : tabs) {
             tabContainer.addTab((TabButton) new TabButton(-16, y, 12, 12).setTexture(
                             tab.icon,
-                            tab.icon.copy().setColor(ColorPattern.T_GREEN.color)
-                    ).setHoverTooltips(tab.tooltip),
-                    configuratorGroup.computeIfAbsent(tab, key -> new DraggableScrollableWidgetGroup(0, 25, WIDTH, editor.getSize().height - 25)
-                            .setYScrollBarWidth(2).setYBarStyle(null, ColorPattern.T_WHITE.rectTexture().setRadius(1)))
+                    tab.icon.copy().setColor(ColorPattern.T_GREEN.color)
+            ).setHoverTooltips(tab.tooltip),
+                    configuratorGroup.computeIfAbsent(tab, key -> new DraggableScrollableWidgetGroup(4, 28, WIDTH - 8, editor.getSize().height - 32)
+                            .setBackground(ColorPattern.T_SEAL_BLACK.rectTexture())
+                            .setYScrollBarWidth(4)
+                            .setYBarStyle(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.rectTexture().setRadius(2)))
             );
             configurators.put(tab, new ArrayList<>());
             y += 20;
@@ -112,9 +119,10 @@ public class ConfigPanel extends WidgetGroup {
         ConfiguratorGroup group = new ConfiguratorGroup("", false);
         tab.configurable.accept(group);
         configurable.buildConfigurator(group);
+        int configuratorWidth = Math.max(20, configuratorGroup.get(tab).getSize().width - 8);
         for (Configurator configurator : group.getConfigurators()) {
             configurator.setConfigPanel(this, tab);
-            configurator.init(WIDTH - 2);
+            configurator.init(configuratorWidth);
             this.configurators.get(tab).add(configurator);
             configuratorGroup.get(tab).addWidget(configurator);
         }
@@ -130,7 +138,7 @@ public class ConfigPanel extends WidgetGroup {
         int height = 0;
         for (Configurator configurator : configurators.get(tab)) {
             configurator.computeHeight();
-            configurator.setSelfPosition(new Position(0, height - configuratorGroup.get(tab).getScrollYOffset()));
+            configurator.setSelfPosition(new Position(4, height + 4 - configuratorGroup.get(tab).getScrollYOffset()));
             height += configurator.getSize().height + 5;
         }
         configuratorGroup.get(tab).computeMax();

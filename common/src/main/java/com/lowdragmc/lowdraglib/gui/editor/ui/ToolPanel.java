@@ -64,17 +64,17 @@ public class ToolPanel extends WidgetGroup {
     @Override
     public void initWidget() {
         Size size = getSize();
-        this.setBackground(ColorPattern.BLACK.rectTexture());
+        this.setBackground(new GuiTextureGroup(ColorPattern.PANEL.rectTexture(), ColorPattern.GRAY.borderTexture(1)));
 
         addWidget(new LabelWidget(3, 3, () -> title));
-        addWidget(tabsBackground = new ImageWidget(size.width, 15, 20, 0, ColorPattern.BLACK.rectTexture().setRightRadius(8)));
+        addWidget(tabsBackground = new ImageWidget(size.width, 15, 20, 0, ColorPattern.PANEL_DARK.rectTexture().setRightRadius(8)));
 
         addWidget(tabContainer = new TabContainer(0, 15, size.width, size.height - 15));
-        tabContainer.setBackground(ColorPattern.T_GRAY.borderTexture(-1));
+        tabContainer.setBackground(new GuiTextureGroup(ColorPattern.T_SEAL_BLACK.rectTexture(), ColorPattern.DARK_GRAY.borderTexture(1)));
 
         addWidget(buttonHide = new ButtonWidget(size.width - 13, 3, 10, 10, new GuiTextureGroup(
-                ColorPattern.BLACK.rectTexture(),
-                ColorPattern.T_GRAY.borderTexture(1),
+                ColorPattern.PANEL_DARK.rectTexture(),
+                ColorPattern.LIGHT_GRAY.borderTexture(1),
                 Icons.RIGHT
         ), cd -> {
             if (isShow()) {
@@ -132,11 +132,11 @@ public class ToolPanel extends WidgetGroup {
                         .duration(500)
                         .onFinish(() -> {
                             addSelfPosition(-getSizeWidth(), 0);
-                            buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.RIGHT);
+                            buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.RIGHT);
                         }));
             } else {
                 addSelfPosition(-getSizeWidth(), 0);
-                buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.RIGHT);
+                buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.RIGHT);
             }
         }
     }
@@ -155,11 +155,11 @@ public class ToolPanel extends WidgetGroup {
                         .duration(500)
                         .onFinish(() -> {
                             addSelfPosition(getSizeWidth(), 0);
-                            buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.LEFT);
+                            buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.LEFT);
                         }));
             } else {
                 addSelfPosition(getSizeWidth(), 0);
-                buttonHide.setButtonTexture(ColorPattern.BLACK.rectTexture(), ColorPattern.T_GRAY.borderTexture(1), Icons.LEFT);
+                buttonHide.setButtonTexture(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1), Icons.LEFT);
             }
         }
     }

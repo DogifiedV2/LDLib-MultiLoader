@@ -184,16 +184,18 @@ public class DialogWidget extends WidgetGroup {
         var size = dialog.getSize();
         int x = (size.width - width) / 2;
         int y = (size.height - height) / 2;
+        dialog.setBackground(new ColorRectTexture(0x77000000));
         dialog.addWidget(title = new WidgetGroup(x, y, width, 15));
-        title.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture().setTopRadius(5f), ColorPattern.GRAY.borderTexture(-1).setTopRadius(5f), new TextTexture(titleText).setWidth(width).setDropShadow(false).setType(TextTexture.TextType.ROLL)));
+        title.setBackground(new GuiTextureGroup(ColorPattern.RED.rectTexture().setTopRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setTopRadius(5f), new TextTexture(titleText).setWidth(width).setDropShadow(false).setType(TextTexture.TextType.ROLL)));
         dialog.addWidget(content = new WidgetGroup(x, y + 15, width, height - 15));
-        content.setBackground(new GuiTextureGroup(ColorPattern.BLACK.rectTexture().setBottomRadius(5f), ColorPattern.GRAY.borderTexture(-1).setBottomRadius(5f)));
+        content.setBackground(new GuiTextureGroup(ColorPattern.PANEL.rectTexture().setBottomRadius(5f), ColorPattern.LIGHT_GRAY.borderTexture(-1).setBottomRadius(5f)));
         return content;
     }
 
     public static TextFieldWidget createTextField(WidgetGroup parent, int x, int y, int width, int height) {
         TextFieldWidget textFieldWidget;
-        parent.addWidget(new ImageWidget(x, y, width, height, ColorPattern.T_GRAY.rectTexture().setRadius(height / 2f)));
+        parent.addWidget(new ImageWidget(x, y, width, height,
+                new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture().setRadius(height / 2f), ColorPattern.GRAY.borderTexture(1).setRadius(height / 2f))));
         parent.addWidget(textFieldWidget = new TextFieldWidget(x + 3, y, width - 6, height, null, null));
         textFieldWidget.setBordered(false);
         return textFieldWidget;
@@ -208,10 +210,12 @@ public class DialogWidget extends WidgetGroup {
     public static ButtonWidget createButton(WidgetGroup parent, int x, int y, int width, int height, String text, Runnable onClick) {
         ButtonWidget buttonWidget;
         parent.addWidget(buttonWidget = new ButtonWidget(x, y, width, height,
-                new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture().setRadius(height / 2f),
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(height / 2f),
+                        ColorPattern.GRAY.borderTexture(1).setRadius(height / 2f),
                         new TextTexture(text).setWidth(width).setDropShadow(false).setType(TextTexture.TextType.ROLL)),
                 cd -> onClick.run())
                 .setHoverTexture(new GuiTextureGroup(ColorPattern.GRAY.rectTexture().setRadius(height / 2f),
+                        ColorPattern.LIGHT_GRAY.borderTexture(1).setRadius(height / 2f),
                         new TextTexture(text).setWidth(width).setDropShadow(false).setType(TextTexture.TextType.ROLL))));
         return buttonWidget;
     }
@@ -312,7 +316,7 @@ public class DialogWidget extends WidgetGroup {
 
     public static DialogWidget showFileDialog(WidgetGroup parent, String title, File dir, boolean isSelector, Predicate<TreeNode<File, File>> valid, Consumer<File> result) {
         DialogWidget dialog = new DialogWidget(parent, true);
-        dialog.addWidget(new ImageWidget(0, 0, parent.getSize().width, parent.getSize().height, new ColorRectTexture(0x4f000000)));
+        dialog.addWidget(new ImageWidget(0, 0, parent.getSize().width, parent.getSize().height, new ColorRectTexture(0x99000000)));
         if (!dir.isDirectory()) {
             if (!dir.mkdirs()) {
                 return dialog;

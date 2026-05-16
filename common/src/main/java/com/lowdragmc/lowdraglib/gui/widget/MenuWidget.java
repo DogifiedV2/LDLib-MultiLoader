@@ -2,7 +2,6 @@ package com.lowdragmc.lowdraglib.gui.widget;
 
 import com.lowdragmc.lowdraglib.gui.editor.ColorPattern;
 import com.lowdragmc.lowdraglib.gui.editor.Icons;
-import com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture;
 import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
@@ -33,13 +32,13 @@ public class MenuWidget<K, T> extends WidgetGroup {
         @Override
         @Environment(EnvType.CLIENT)
         public void draw(PoseStack stack, int mouseX, int mouseY, float x, float y, int width, int height) {
-            ColorPattern.BLACK.rectTexture().draw(stack, mouseX, mouseY, x, y, width, height);
+            ColorPattern.PANEL_DARK.rectTexture().draw(stack, mouseX, mouseY, x, y, width, height);
             Icons.RIGHT.draw(stack, mouseX, mouseY, x + width - height + 3, y + 3, height - 6, height - 6);
         }
     };
-    public static IGuiTexture LEAF_TEXTURE = ColorPattern.BLACK.rectTexture();
-    public static IGuiTexture NODE_HOVER_TEXTURE = ColorPattern.T_GRAY.rectTexture();
-    public static IGuiTexture BACKGROUND = new GuiTextureGroup(new ColorRectTexture(0xff3C4146), ColorPattern.GRAY.borderTexture(1));
+    public static IGuiTexture LEAF_TEXTURE = ColorPattern.PANEL_DARK.rectTexture();
+    public static IGuiTexture NODE_HOVER_TEXTURE = ColorPattern.PANEL_HOVER.rectTexture();
+    public static IGuiTexture BACKGROUND = new GuiTextureGroup(ColorPattern.SEAL_BLACK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(1));
 
     protected final TreeNode<K, T> root;
     protected final int nodeHeight;
