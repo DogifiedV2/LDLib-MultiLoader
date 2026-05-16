@@ -9,7 +9,6 @@ import com.lowdragmc.lowdraglib.gui.editor.annotation.LDLRegister;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.utils.Position;
 import com.lowdragmc.lowdraglib.utils.Size;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import lombok.Getter;
 import lombok.Setter;
@@ -133,9 +132,8 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
     public WidgetGroup addWidget(int index, Widget widget) {
         maxHeight = Math.max(maxHeight, widget.getSize().height + widget.getSelfPosition().y);
         maxWidth = Math.max(maxWidth, widget.getSize().width + widget.getSelfPosition().x);
-        Position newPos = widget.addSelfPosition(- scrollXOffset, - scrollYOffset);
-        widget.setVisible(newPos.x < getSize().width - yBarWidth && newPos.x + widget.getSize().width > 0);
-        widget.setVisible(newPos.y < getSize().height - xBarHeight && newPos.y + widget.getSize().height > 0);
+        widget.addSelfPosition(- scrollXOffset, - scrollYOffset);
+        updateChildVisibility(widget);
         return super.addWidget(index, widget);
     }
 
@@ -166,9 +164,7 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         maxWidth = Math.max(size.width, maxWidth);
 //        computeMax();
         for (Widget widget : widgets) {
-            Position newPos = widget.getSelfPosition();
-            widget.setVisible(newPos.x < getSize().width - yBarWidth && newPos.x + widget.getSize().width > 0);
-            widget.setVisible(newPos.y < getSize().height - xBarHeight && newPos.y + widget.getSize().height > 0);
+            updateChildVisibility(widget);
         }
     }
 
@@ -234,11 +230,17 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         scrollXOffset = Math.min(scrollXOffset, lastScrollXOffset);
         scrollYOffset = Math.min(scrollYOffset, lastScrollYOffset);
         for (Widget widget : widgets) {
-            Position newPos = widget.addSelfPosition(offsetX, offsetY);
-            widget.setVisible(newPos.x < getSize().width - yBarWidth && newPos.x + widget.getSize().width > 0);
-            widget.setVisible(newPos.y < getSize().height - xBarHeight && newPos.y + widget.getSize().height > 0);
+            widget.addSelfPosition(offsetX, offsetY);
+            updateChildVisibility(widget);
         }
         isComputingMax = false;
+    }
+
+    protected void updateChildVisibility(Widget widget) {
+        Position pos = widget.getSelfPosition();
+        boolean visibleX = pos.x < getSize().width - yBarWidth && pos.x + widget.getSize().width > 0;
+        boolean visibleY = pos.y < getSize().height - xBarHeight && pos.y + widget.getSize().height > 0;
+        widget.setVisible(visibleX && visibleY);
     }
 
     protected int getMaxHeight() {
@@ -264,8 +266,8 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         this.scrollXOffset = scrollXOffset;
         isComputingMax = true;
         for (Widget widget : widgets) {
-            Position newPos = widget.addSelfPosition(-offset, 0);
-            widget.setVisible(newPos.x < getSize().width - yBarWidth && newPos.x + widget.getSize().width > 0);
+            widget.addSelfPosition(-offset, 0);
+            updateChildVisibility(widget);
         }
         for (var callback : moveCallbacks) {
             callback.accept(-offset, 0);
@@ -280,8 +282,8 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         this.scrollYOffset = scrollYOffset;
         isComputingMax = true;
         for (Widget widget : widgets) {
-            Position newPos = widget.addSelfPosition(0, -offset);
-            widget.setVisible(newPos.y < getSize().height - xBarHeight && newPos.y + widget.getSize().height > 0);
+            widget.addSelfPosition(0, -offset);
+            updateChildVisibility(widget);
         }
         for (var callback : moveCallbacks) {
             callback.accept(0, -offset);
@@ -304,6 +306,21 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
     @Environment(EnvType.CLIENT)
     protected boolean hookDrawInBackground(@Nonnull PoseStack matrixStack, int mouseX, int mouseY, float partialTicks) {
         return false;
+    }
+
+    @Override
+    public boolean isMouseOverElement(double mouseX, double mouseY) {
+        Position pos = getPosition();
+        Size size = getSize();
+        return Widget.isMouseOver(pos.x, pos.y, size.width, size.height, mouseX, mouseY);
+    }
+
+    @Override
+    public Widget getHoverElement(double mouseX, double mouseY) {
+        if (!isMouseOverElement(mouseX, mouseY)) {
+            return null;
+        }
+        return super.getHoverElement(mouseX, mouseY);
     }
 
     @Override
@@ -361,9 +378,7 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         int width = getSize().width;
         int height = getSize().height;
         if (useScissor) {
-            RenderSystem.enableScissor(x, y, x + width, y + height);
-            super.drawOverlay(graphics, mouseX, mouseY, partialTicks);
-            RenderSystem.disableScissor();
+            RenderUtils.useScissor(graphics, x, y, width, height, () -> super.drawOverlay(graphics, mouseX, mouseY, partialTicks));
         } else {
             super.drawOverlay(graphics, mouseX, mouseY, partialTicks);
         }
@@ -560,6 +575,7 @@ public class DraggableScrollableWidgetGroup extends WidgetGroup {
         isComputingMax = true;
         for (Widget widget : widgets) {
             widget.addSelfPosition(-scrollXOffset, -scrollYOffset);
+            updateChildVisibility(widget);
         }
         isComputingMax = false;
     }

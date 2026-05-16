@@ -107,12 +107,12 @@ public abstract class Editor extends WidgetGroup implements ILDLRegister {
         Position pos = dialog.getPosition();
         Size size = dialog.getSize();
         if (pos.x + size.width > getGui().getScreenWidth()) {
-            dialog.addSelfPosition(pos.x + size.width - getGui().getScreenWidth(), 0);
+            dialog.addSelfPosition(getGui().getScreenWidth() - (pos.x + size.width), 0);
         } else if (pos.x < 0) {
             dialog.addSelfPosition(-pos.x, 0);
         }
         if (pos.y + size.height > getGui().getScreenHeight()) {
-            dialog.addSelfPosition(0, pos.y + size.height - getGui().getScreenHeight());
+            dialog.addSelfPosition(0, getGui().getScreenHeight() - (pos.y + size.height));
         } else if (pos.y < 0) {
             dialog.addSelfPosition(0, -pos.y);
         }
