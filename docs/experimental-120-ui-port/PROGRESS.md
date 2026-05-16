@@ -50,8 +50,15 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 
 - [x] Experimental branch created.
 - [x] Minimal progress doc created.
-- [ ] 1.20 source worktree created/read.
+- [x] 1.20 source worktree created/read.
 - [ ] Photon-required LDLib API inventory completed.
 - [ ] First LDLib editor/UI support slice ported.
-- [ ] Experimental artifact published to Maven local.
-- [ ] Photon resolves experimental artifact.
+- [x] Experimental artifact published to Maven local.
+- [x] Photon resolves experimental artifact.
+
+## Latest notes
+
+- Created detached LDLib 1.20.1 comparison worktree at `/tmp/ldlib-120` (`5d68947b`, `origin/1.20.1`).
+- Changed local experimental LDLib version to `1.0.26-120port.1`.
+- `publishToMavenLocal` succeeded on 2026-05-16.
+- Photon dependency insight confirmed `com.lowdragmc.ldlib:ldlib-forge-1.18.2:1.0.26-120port.1` is resolved by the experimental Photon branch.
