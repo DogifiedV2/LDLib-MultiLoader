@@ -117,3 +117,11 @@ sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToM
 - Added JOML to LDLib Forge runtime library wiring because the 1.20 scene/object bridge exposes `org.joml.*` classes during Photon annotation scanning.
 - Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed.
 - Photon validation: `:photon-forge:dependencyInsight --dependency ldlib-forge --configuration modImplementation` resolved `com.lowdragmc.ldlib:ldlib-forge-1.18.2:1.0.26-120port.1`; `:photon-forge:compileJava` passed; `:photon-forge:runClient` reached the Minecraft client with no LDLib/JOML startup crash.
+
+## Bridge slice 8 - missing 1.20 GUI icon resources
+
+- Fixed a concrete editor resource-panel regression from the latest Photon editor smoke: the client log reported `Failed to load texture: ldlib:textures/gui/icon/local.png`, and resource thumbnails showed magenta/black missing-texture corners.
+- Copied the LDLib 1.20 GUI icon resources missing from the 1.18 bridge: `local`, `global`, checkbox/radiobox states, and transform mode icons.
+- Restored the matching `Icons` constants for checkbox/radiobox/transform resources so later 1.20 UI pieces can reference them directly.
+- Validation: `:ldlib-forge:compileJava publishToMavenLocal -Pmod_version=1.0.26-120port.1` passed on 2026-05-16.
+- Photon validation after republish: `:photon-forge:compileJava` passed; `:photon-forge:runClient` reached the client with no startup `Failed to load texture` / `FileNotFound` / error lines in `forge/run/logs/latest.log` before editor interaction.
