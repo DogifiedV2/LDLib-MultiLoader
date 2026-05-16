@@ -331,7 +331,7 @@ public class DialogWidget extends WidgetGroup {
                 .setKeyIconSupplier(file -> Icons.FOLDER)
                 .setContentIconSupplier(file -> Icons.getIcon(file.getName().substring(file.getName().lastIndexOf('.') + 1)))
                 .canSelectNode(true)
-                .setBackground(ColorPattern.GRAY.borderTexture(-1)));
+                .setBackground(new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture(), ColorPattern.LIGHT_GRAY.borderTexture(-1))));
 
         createButton(container, ((size.width / 2) - 60) / 2, size.height - 20 + 3, 60, 15, "ldlib.gui.tips.confirm", () -> {
             dialog.close();
@@ -379,14 +379,14 @@ public class DialogWidget extends WidgetGroup {
 
         // open folder
         container.addWidget(new ButtonWidget(3, size.height - 20 + 3, 15, 15,
-                new GuiTextureGroup(ColorPattern.T_GRAY.rectTexture().setRadius(5), Icons.OPEN_FILE),
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(5), ColorPattern.GRAY.borderTexture(1).setRadius(5), Icons.OPEN_FILE),
                 cd -> {
                     File file = selected.get();
                     if (file != null) {
                         Util.getPlatform().openFile(file.isDirectory() ? file : file.getParentFile());
                     }
                 })
-                .setHoverTexture(new GuiTextureGroup(ColorPattern.GRAY.rectTexture().setRadius(5), Icons.OPEN_FILE))
+                .setHoverTexture(new GuiTextureGroup(ColorPattern.GRAY.rectTexture().setRadius(5), ColorPattern.LIGHT_GRAY.borderTexture(1).setRadius(5), Icons.OPEN_FILE))
                 .setHoverTooltips("ldlib.gui.tips.open_folder"));
         return dialog;
     }
