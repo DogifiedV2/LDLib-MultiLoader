@@ -148,6 +148,10 @@ public class SelectorWidget extends WidgetGroup {
     }
 
     public SelectorWidget setButtonBackground(IGuiTexture... guiTexture) {
+        IGuiTexture[] textures = new IGuiTexture[guiTexture.length + 1];
+        System.arraycopy(guiTexture, 0, textures, 0, guiTexture.length);
+        textures[guiTexture.length] = textTexture;
+        button.setButtonTexture(textures);
         super.setBackground(guiTexture);
         return this;
     }

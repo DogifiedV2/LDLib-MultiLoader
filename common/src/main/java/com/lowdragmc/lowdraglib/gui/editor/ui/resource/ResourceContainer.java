@@ -19,6 +19,7 @@ import lombok.experimental.Accessors;
 import net.minecraft.nbt.Tag;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.network.chat.TextComponent;
 import org.apache.commons.lang3.function.TriFunction;
 
 import javax.annotation.Nullable;
@@ -103,6 +104,7 @@ public class ResourceContainer<T, C extends Widget> extends WidgetGroup {
             SelectableWidgetGroup selectableWidgetGroup = new SelectableWidgetGroup(0, 0, size.width, size.height + 14);
             selectableWidgetGroup.setBackground(new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture().setRadius(3), ColorPattern.DARK_GRAY.borderTexture(1).setRadius(3)));
             selectableWidgetGroup.setHoverTexture(ColorPattern.T_SEAL_BLACK.rectTexture().setRadius(3));
+            selectableWidgetGroup.setHoverTooltips(new TextComponent("Drag this resource onto a compatible field to apply it."));
             selectableWidgetGroup.setDraggingProvider(draggingMapping == null ? entry::getValue : () -> draggingMapping.apply(entry.getKey()), (c, p) -> draggingRenderer == null ? new TextTexture(entry.getKey()) : draggingRenderer.apply(entry.getKey(), c, p));
             selectableWidgetGroup.addWidget(widget);
             selectableWidgetGroup.addWidget(new ImageWidget(0, size.height + 3, size.width, 10, new TextTexture(entry.getKey()).setWidth(size.width).setType(TextTexture.TextType.ROLL)));

@@ -195,7 +195,7 @@ public class DialogWidget extends WidgetGroup {
     public static TextFieldWidget createTextField(WidgetGroup parent, int x, int y, int width, int height) {
         TextFieldWidget textFieldWidget;
         parent.addWidget(new ImageWidget(x, y, width, height,
-                new GuiTextureGroup(ColorPattern.PANEL_DARK.rectTexture().setRadius(height / 2f), ColorPattern.GRAY.borderTexture(1).setRadius(height / 2f))));
+                new GuiTextureGroup(ColorPattern.PANEL_HOVER.rectTexture().setRadius(height / 2f), ColorPattern.LIGHT_GRAY.borderTexture(1).setRadius(height / 2f))));
         parent.addWidget(textFieldWidget = new TextFieldWidget(x + 3, y, width - 6, height, null, null));
         textFieldWidget.setBordered(false);
         return textFieldWidget;
