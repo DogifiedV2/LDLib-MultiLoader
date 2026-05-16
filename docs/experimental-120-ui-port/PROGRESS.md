@@ -1,0 +1,57 @@
+# LDLib Experimental 1.20 UI -> 1.18 Progress
+
+Date: 2026-05-16
+
+## Objective
+
+Backport the LDLib 1.20.1 editor/UI/configurator/scene support required by the Photon 1.20.1 direct-port experiment onto the existing LDLib 1.18.2 codebase.
+
+This branch exists only to support Photon branch:
+
+```text
+/Users/rubenvancraenenbroeck/IdeaProjects/Photon
+experiment/1.20-direct-port-to-1.18
+```
+
+## Branch
+
+- LDLib-MultiLoader branch: `experiment/1.20-ui-to-1.18`
+- Created from 1.18.2 commit: `be66528a`
+
+## Rules
+
+- Stay on LDLib1.
+- Do not port LDLib2.
+- Port only 1.20.1 LDLib editor/UI pieces needed by Photon.
+- Publish to Maven local with a clearly experimental version before wiring Photon.
+- Update Photon docs at `docs/experimental-120-port/LDLIB_NOTES.md` with details.
+
+## First inspection targets
+
+Compare `1.18.2` vs `origin/1.20.1` for:
+
+- editor base UI classes
+- scene editor object/scene/transform classes
+- widget list/tree/drag helpers
+- configurators/accessors used by Photon 1.20 settings
+- resource panel behavior
+- button/toggle/dropdown/text input rendering
+- texture/icon resources referenced by Photon 1.20
+
+## Validation
+
+Expected publish shape, finalize after checking Gradle settings:
+
+```bash
+sh ./gradlew -Dorg.gradle.java.home="$(/usr/libexec/java_home -v 17)" publishToMavenLocal -Pmod_version=1.0.26-120port.1 --no-daemon --stacktrace
+```
+
+## Status
+
+- [x] Experimental branch created.
+- [x] Minimal progress doc created.
+- [ ] 1.20 source worktree created/read.
+- [ ] Photon-required LDLib API inventory completed.
+- [ ] First LDLib editor/UI support slice ported.
+- [ ] Experimental artifact published to Maven local.
+- [ ] Photon resolves experimental artifact.
